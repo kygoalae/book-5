@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4000 Essential English Words – Book 5 (B2 · 3000–4000)</title>
+  <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 3D Flashcard Flip Styles */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Shake animation for match game mismatch */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate { animation: toastIn 0.25s ease-out forwards; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(5, 150, 105, 0.6); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl toast-animate"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Mobile Sidebar Toggle + Brand -->
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none" aria-label="Open unit selector">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-500 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+            B5
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-sm sm:text-base leading-tight tracking-tight">4000 Essential English Words – <span class="text-emerald-600 dark:text-emerald-400">Book 5</span></h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">B2 &middot; 3000–4000</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">30 Units &bull; 600 Core Words &bull; EN &harr; AR</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Overall Mastery Progress -->
+      <div class="hidden md:flex items-center gap-3 flex-1 max-w-xs mx-4">
+        <div class="flex-1">
+          <div class="flex justify-between text-xs font-medium mb-1">
+            <span class="text-slate-500 dark:text-slate-400">Overall Mastery</span>
+            <span id="overallProgressText" class="text-emerald-600 dark:text-emerald-400 font-semibold">0 / 600</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="overallProgressBar" class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <span id="mobileProgressBadge" class="md:hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">0/600</span>
+        <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle dark mode">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- Sidebar: Unit Selector -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-16 left-0 z-50 lg:z-20 w-72 h-screen lg:h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-sm uppercase tracking-wider text-slate-500 dark:text-slate-400">Units &amp; Filters</h2>
+          <span class="sm:hidden inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">B2 &middot; 3000–4000</span>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Quick Filters -->
+        <div class="space-y-1">
+          <button onclick="selectScope('all')" id="scope-all" class="scope-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors">
+            <span class="flex items-center gap-2">📚 All 600 Words</span>
+            <span class="text-xs opacity-75">600</span>
+          </button>
+          <button onclick="selectScope('starred')" id="scope-starred" class="scope-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors">
+            <span class="flex items-center gap-2">⭐ Starred / Review</span>
+            <span id="starredCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-semibold">0</span>
+          </button>
+        </div>
+
+        <!-- Group Presets -->
+        <div>
+          <p class="px-2 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">3-Unit Bundles</p>
+          <div id="groupPresetsContainer" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+
+        <!-- Individual Units 1-30 -->
+        <div>
+          <p class="px-2 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Individual Units</p>
+          <div id="unitListContainer" class="space-y-1"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+      <!-- Active Scope Banner + Mode Tabs -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="activeScopeTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight">Unit 1: The History of Chocolate</h2>
+          <p id="activeScopeSubtitle" class="text-sm text-slate-500 dark:text-slate-400">20 words &bull; 0 mastered</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex p-1 bg-slate-200/70 dark:bg-slate-800/80 rounded-2xl overflow-x-auto" role="tablist">
+          <button onclick="switchMode('flashcards')" id="tab-flashcards" class="mode-tab flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">Flashcards</button>
+          <button onclick="switchMode('quiz')" id="tab-quiz" class="mode-tab flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">Quiz</button>
+          <button onclick="switchMode('match')" id="tab-match" class="mode-tab flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">Match Game</button>
+          <button onclick="switchMode('dictionary')" id="tab-dictionary" class="mode-tab flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap">Dictionary</button>
+        </nav>
+      </div>
+
+      <!-- Empty State (e.g. if Starred list is empty) -->
+      <div id="emptyStateBox" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+        <div class="text-4xl mb-3">⭐</div>
+        <h3 class="text-lg font-bold mb-1">No Starred Words Yet</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Star any word in Flashcards or Dictionary to build your personal review list.</p>
+        <button onclick="selectScope('unit-1')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">Go to Unit 1</button>
+      </div>
+
+      <!-- ==================== MODE 1: FLASHCARDS ==================== -->
+      <section id="view-flashcards" class="space-y-5">
+        <!-- Flashcard Controls Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <button id="fcShuffleBtn" onclick="toggleFlashcardShuffle()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+              <span>🔀</span> Shuffle
+            </button>
+            <button id="fcDirBtn" onclick="toggleFlashcardDirection()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              EN &rarr; AR
+            </button>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Card <span id="fcCounter" class="text-slate-900 dark:text-white">1 / 20</span>
+          </div>
+        </div>
+
+        <!-- 3D Flip Card -->
+        <div class="perspective-1000 w-full max-w-2xl mx-auto">
+          <div id="flashcardInner" onclick="flipCard()" class="relative w-full min-h-[340px] sm:min-h-[380px] cursor-pointer transition-transform duration-500 transform-style-3d select-none">
+            <!-- Front Face -->
+            <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fcUnitBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Unit 1</span>
+                <div class="flex items-center gap-2">
+                  <button id="fcStarBtn" onclick="event.stopPropagation(); toggleStarCurrent();" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xl" title="Star for Review">☆</button>
+                  <button id="fcMasterBtn" onclick="event.stopPropagation(); toggleMasterCurrent();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors">Mark Mastered</button>
+                </div>
+              </div>
+
+              <div class="text-center my-auto py-6">
+                <span id="fcFrontPos" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 mb-3">n.</span>
+                <h3 id="fcFrontWord" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">aroma</h3>
+                <button id="fcFrontSpeakBtn" onclick="event.stopPropagation(); speakCurrentWord();" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-sm font-semibold transition-colors">
+                  🔊 Listen
+                </button>
+              </div>
+
+              <p class="text-center text-xs text-slate-400">Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Space</kbd> to flip</p>
+            </div>
+
+            <!-- Back Face -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-50/70 to-teal-50/60 dark:from-slate-900 dark:to-slate-900 rounded-3xl border-2 border-emerald-200 dark:border-emerald-900/70 shadow-lg p-6 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fcBackLabel" class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Meaning &amp; Example</span>
+                <button onclick="event.stopPropagation(); speakCurrentExample();" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 shadow-xs text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-slate-700 transition-colors">
+                  🔊 Read Example
+                </button>
+              </div>
+
+              <div class="my-auto py-4 space-y-5 text-center">
+                <div id="fcBackPrimary" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-arabic" dir="rtl">رائحة زكية / عبير</div>
+                <div class="bg-white/90 dark:bg-slate-800/80 rounded-2xl p-4 sm:p-5 space-y-2.5 border border-slate-200/70 dark:border-slate-700/70 text-left">
+                  <p id="fcEnEx" class="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+                  <p id="fcArEx" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-arabic leading-relaxed" dir="rtl"></p>
+                </div>
+              </div>
+
+              <p class="text-center text-xs text-slate-400">Use <kbd class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-mono">&larr;</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-mono">&rarr;</kbd> to navigate</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="flex items-center justify-center gap-4">
+          <button onclick="prevCard()" class="px-6 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm shadow-xs transition-colors flex items-center gap-2">
+            &larr; Previous
+          </button>
+          <button onclick="flipCard()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-colors">
+            Flip Card
+          </button>
+          <button onclick="nextCard()" class="px-6 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm shadow-xs transition-colors flex items-center gap-2">
+            Next &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== MODE 2: QUIZ ==================== -->
+      <section id="view-quiz" class="hidden space-y-5 max-w-2xl mx-auto w-full">
+        <!-- Quiz Settings Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="quizSubMode" onchange="startQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-emerald-500">
+              <option value="en-ar">English &rarr; Arabic</option>
+              <option value="ar-en">Arabic &rarr; English</option>
+              <option value="context">Context Fill-in-the-Blank</option>
+            </select>
+            <select id="quizLength" onchange="startQuiz()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-emerald-500">
+              <option value="10">10 Questions</option>
+              <option value="all">Full Selection</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <span class="text-emerald-600 dark:text-emerald-400">Score: <span id="quizScore">0</span></span>
+            <span class="text-amber-500">🔥 Streak: <span id="quizStreak">0</span></span>
+          </div>
+        </div>
+
+        <!-- Quiz Progress Bar -->
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Quiz Active Card -->
+        <div id="quizQuestionBox" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-400">
+            <span id="quizProgressLabel">Question 1 of 10</span>
+            <span id="quizWordPos" class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300">n.</span>
+          </div>
+          <div id="quizPrompt" class="text-2xl sm:text-3xl font-extrabold text-center py-4 leading-snug"></div>
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="quizFeedback" class="hidden pt-2 flex items-center justify-between">
+            <span id="quizFeedbackText" class="text-sm font-bold"></span>
+            <button onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Quiz Summary Card -->
+        <div id="quizSummaryBox" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center space-y-5">
+          <div class="text-5xl">🎉</div>
+          <div>
+            <h3 class="text-2xl font-extrabold">Quiz Complete!</h3>
+            <p id="quizFinalScoreText" class="text-slate-500 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div id="quizMissedContainer" class="text-left space-y-2 hidden">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-rose-600 dark:text-rose-400">Words to Review:</h4>
+              <button onclick="reviewMissedWords()" class="px-3 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-200 dark:hover:bg-rose-900 transition-colors">Quiz Missed Words</button>
+            </div>
+            <div id="quizMissedList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+          <button onclick="startQuiz()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">Try Another Round</button>
+        </div>
+      </section>
+
+      <!-- ==================== MODE 3: MATCH GAME ==================== -->
+      <section id="view-match" class="hidden space-y-5 max-w-3xl mx-auto w-full">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="text-sm font-bold">⏱️ <span id="matchTimer" class="font-mono text-emerald-600 dark:text-emerald-400">0.0s</span></div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Moves: <span id="matchMoves" class="font-mono text-slate-900 dark:text-white">0</span></div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Best: <span id="matchBestTime" class="text-emerald-600 dark:text-emerald-400 font-mono">--</span></div>
+          </div>
+          <button onclick="startMatchGame()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">New Board</button>
+        </div>
+
+        <div id="matchGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+        <div id="matchWinBanner" class="hidden bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-3xl p-6 text-center space-y-3">
+          <h3 class="text-xl font-extrabold text-emerald-800 dark:text-emerald-300">Board Cleared! 🏆</h3>
+          <p id="matchWinText" class="text-sm text-emerald-700 dark:text-emerald-400"></p>
+          <button onclick="startMatchGame()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors">Play Again</button>
+        </div>
+      </section>
+
+      <!-- ==================== MODE 4: DICTIONARY ==================== -->
+      <section id="view-dictionary" class="hidden space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="relative flex-1">
+            <input id="dictSearchInput" type="text" oninput="renderDictionary()" placeholder="Search English or Arabic (e.g. aroma, عبير)..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="setDictFilter('all')" id="df-all" class="dict-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors">All</button>
+            <button onclick="setDictFilter('mastered')" id="df-mastered" class="dict-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors">Mastered</button>
+            <button onclick="setDictFilter('unmastered')" id="df-unmastered" class="dict-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors">Unmastered</button>
+            <button onclick="setDictFilter('starred')" id="df-starred" class="dict-filter-btn px-3 py-2 rounded-xl text-xs font-semibold transition-colors">Starred</button>
+            <button onclick="copyForQuizlet()" class="ml-auto sm:ml-1 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white transition-colors flex items-center gap-1.5" title="Copy current filtered words as TAB-separated lines for Quizlet">
+              📋 Copy for Quizlet
+            </button>
+          </div>
+        </div>
+
+        <div id="dictList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. UNIT TITLES & COMPLETE 600-WORD DATASET (ALL 30 UNITS FROM BOOK 5)
+    // =========================================================================
+    const UNIT_TITLES = {
+      1: "The History of Chocolate",
+      2: "Monkey Island",
+      3: "The Young Man and the Old Man",
+      4: "The Singing Emperor",
+      5: "The Magic Computer",
+      6: "Dian & Digit",
+      7: "An Architect's Plan",
+      8: "Janie and the Music Player",
+      9: "Growing to be Great",
+      10: "Anton's Great Discovery",
+      11: "How a Singer Helped Win the War",
+      12: "The Sun and the North Wind",
+      13: "The Big Race",
+      14: "The Brothers and the Bread",
+      15: "Laika, the Space Dog",
+      16: "Gwen's New Friends",
+      17: "The Black Plague",
+      18: "The School Play",
+      19: "Isaac's First Plane Trip",
+      20: "Climbing Kilimanjaro",
+      21: "The Teller and the Thieves",
+      22: "The Scribe's Warning",
+      23: "How the Dinosaurs Really Died",
+      24: "Becoming a Healer",
+      25: "Gilbert and the Lizard",
+      26: "Jane's Pride",
+      27: "A Dying Forest",
+      28: "Thucydides and the Plague of Athens",
+      29: "The Solar Car Race",
+      30: "The Heirs"
+    };
+
+    // Format per line: unit|word|pos|ar|enEx|arEx
+    const RAW_DATA = `
+1|aroma|n.|رائحة زكية / عبير|I love the aroma of coffee in the morning.|أحب رائحة القهوة الزكية في الصباح.
+1|beverage|n.|مشروب|The waiter brought our beverages first. Then he brought our food.|أحضر النادل مشروباتنا أولاً، ثم أحضر طعامنا.
+1|cluster|n.|عنقود / مجموعة متقاربة|She held a large cluster of grapes in her hand.|حملت عنقوداً كبيراً من العنب في يدها.
+1|combine|v.|يدمج / يمزج|Mina combined peanut butter and jelly to make a sandwich.|مزجت مينا زبدة الفول السوداني والمربى لصنع شطيرة.
+1|condensed|adj.|مكثّف|One way to make a dessert thick and sweet is to use condensed milk.|إحدى طرق جعل الحلوى سميكة وحلوة هي استخدام الحليب المكثف.
+1|contemporary|adj.|معاصر / حديث|Contemporary scientists have learned quite a bit about DNA.|تعلّم العلماء المعاصرون الكثير عن الحمض النووي.
+1|cultivate|v.|يزرع / يعتني بالنباتات|A research company is cultivating new kinds of rice to aid poor countries.|تقوم شركة أبحاث بزراعة أنواع جديدة من الأرز لمساعدة الدول الفقيرة.
+1|divine|adj.|إلهي / سماوي|Legends say that music was given to humans as a divine gift from the gods.|تقول الأساطير إن الموسيقى أُعطيت للبشر كهدية إلهية.
+1|humid|adj.|رطب|It is very humid inside a sauna.|الجو رطب جداً داخل الساونا.
+1|odor|n.|رائحة (مميزة أو كريهة)|He knew there was a leak when he noticed the strong odor of natural gas.|عرف أن هناك تسرباً عندما لاحظ الرائحة القوية للغاز الطبيعي.
+1|palate|n.|سقف الحلق / حاسة التذوق|You can touch your palate with your tongue.|يمكنك لمس سقف حلقك بلسانك.
+1|paradise|n.|جنة / فردوس|My vacation in Hawaii was like being in paradise.|كانت عطلتي في هاواي وكأنني في الجنة.
+1|plantation|n.|مزرعة كبيرة|In the 1800s, there were many cotton plantations in the southern US.|في القرن التاسع عشر، كانت هناك العديد من مزارع القطن في جنوب الولايات المتحدة.
+1|rapid|adj.|سريع|His mother was surprised by her son's rapid growth.|فوجئت أمه بالنمو السريع لابنها.
+1|rate|n.|معدل / سرعة|Grass tends to grow at a very slow rate.|يميل العشب إلى النمو بمعدل بطيء جداً.
+1|soothing|adj.|مهدئ / مريح|The soothing music helped the baby fall asleep.|ساعدت الموسيقى المهدئة الطفل الرضيع على النوم.
+1|subtle|adj.|خفي / دقيق / غير واضح|The handsome man has a subtle smile.|يمتلك الرجل الوسيم ابتسامة خفيفة.
+1|texture|n.|ملمس / قوام|The texture of a rock found in the water is typically very smooth.|عادةً ما يكون ملمس الصخرة الموجودة في الماء ناعماً جداً.
+1|toxic|adj.|سام|Please check the label to see if the product is toxic.|يرجى التحقق من الملصق لمعرفة ما إذا كان المنتج ساماً.
+1|vary|v.|يتنوع / يختلف|The heights of the people in my class vary by a large amount.|تختلف أطوال الطلاب في صفي بشكل كبير.
+2|admiral|n.|أميرال (قائد أسطول بحري)|They won the sea battle because of the admiral's great leadership.|فازوا في المعركة البحرية بفضل القيادة العظيمة للأميرال.
+2|arc|n.|قوس (شكل منحنٍ)|A rainbow is an arc of colored bands across the sky.|قوس قزح هو قوس من الأشرطة الملونة عبر السماء.
+2|character|n.|شخصية / طبع|My sister's character is fun and very outgoing.|شخصية أختي مرحة واجتماعية جداً.
+2|conscience|n.|ضمير|I recycle everything I can, so my conscience is clear!|أعيد تدوير كل ما أستطيع، لذا فإن ضميري مرتاح!
+2|escape|v.|يهرب / يفرّ|She tried to escape from the building.|حاولت الهرب من المبنى.
+2|fiery|adj.|ناري / ملتهب|The fiery blaze burned all night long.|استمر الحريق الملتهب طوال الليل.
+2|flesh|n.|لحم (الجسم)|The zebra's flesh is covered by black and white skin.|لحم الحمار الوحشي مغطى بجلد أسود وأبيض.
+2|grapefruit|n.|جريب فروت|Would you like a grapefruit with your breakfast?|هل ترغب في ثمرة جريب فروت مع إفطارك؟
+2|hay|n.|تبن / قش|I need to buy some more hay for the horse to eat.|أحتاج إلى شراء المزيد من التبن ليأكله الحصان.
+2|horrified|adj.|مذعور / مصدوم|I was horrified when I read about the old lady who was attacked.|شعرت بالذعر عندما قرأت عن السيدة العجوز التي تعرضت للهجوم.
+2|kerosene|n.|كيروسين (زيت وقود)|Many people in poor countries cook on kerosene stoves.|يطبخ كثير من الناس في الدول الفقيرة على مواقد الكيروسين.
+2|loop|n.|حلقة / عقدة دائرية|He made a loop with the rope and placed it over the post.|صنع حلقة بالحبل ووضعها فوق العمود.
+2|middle|n.|منتصف / وسط|I suddenly woke up in the middle of the night.|استيقظتُ فجأة في منتصف الليل.
+2|paddle|n.|مجداف|Put your paddle in the water and pull hard to make the boat move.|ضع مجدافك في الماء واسحب بقوة لتحريك القارب.
+2|sour|adj.|حامض / لاذع|I don't like lemons because I think they are too sour.|لا أحب الليمون لأنني أعتقد أنه حامض جداً.
+2|stake|n.|وتد (خشبي أو معدني)|We marked our property by placing stakes into the ground.|حددنا حدود أرضنا بوضع أوتاد في الأرض.
+2|steward|n.|مضيف (في طائرة أو سفينة)|The steward is bringing some tea.|يحضر المضيف بعض الشاي.
+2|string|n.|خيط سميك / حبل رفيع|I found a large ball of string.|وجدتُ كرة كبيرة من الخيوط.
+2|thorn|n.|شوكة (في نبات)|Be careful of the thorns when you pick the roses!|احذر من الأشواك عندما تقطف الورود!
+2|wreck|v.|يدمر / يحطم|The teenagers wrecked the house for no reason at all.|حطم المراهقون المنزل دون أي سبب على الإطلاق.
+3|admonish|v.|يوبّخ / ينصح بشدة|The teacher admonished Mark because he was chewing gum in class.|وبّخ المعلم مارك لأنه كان يمضغ العلكة في الصف.
+3|audible|adj.|مسموع|The sound of the drums was audible from miles away.|كان صوت الطبول مسموعاً من على بُعد أميال.
+3|awesome|adj.|مهيب / مذهل|The huge military plane was an awesome sight.|كانت الطائرة العسكرية الضخمة منظراً مهيباً.
+3|beware|v.|يحذر من|You should beware of driving fast on wet roads.|يجب أن تحذر من القيادة بسرعة على الطرق المبللة.
+3|brag|v.|يتفاخر / يتباهى|He had strong muscles and bragged about them to the entire class.|كانت لديه عضلات قوية وتفاخر بها أمام الصف بأكمله.
+3|conscious|adj.|واعٍ / مدرك|The new student was conscious of the other students staring at her.|كانت الطالبة الجديدة مدركة أن الطلاب الآخرين يحدقون بها.
+3|disagree|v.|يختلف في الرأي|The lawyers disagreed about the best way to settle the case.|اختلف المحامون حول أفضل طريقة لتسوية القضية.
+3|echo|v.|يتردد صداه|The child yelled over the canyon, and the sound echoed off the wall.|صرخ الطفل فوق الوادي، وتردد صدى الصوت عن الجدار.
+3|eventual|adj.|نهائي / لاحق|The constant training and planning led the team to an eventual victory.|أدى التدريب والتخطيط المستمر إلى فوز الفريق في النهاية.
+3|hint|n.|تلميح / إشارة|I quietly passed on a hint to my sister about the test.|أعطيتُ أختي تلميحاً بهدوء حول الاختبار.
+3|idiot|n.|أحمق / غبي|Because he got lost in the forest, the man felt like an idiot.|لأنه ضلّ طريقه في الغابة، شعر الرجل وكأنه أحمق.
+3|immense|adj.|هائل / ضخم جداً|An immense amount of money was needed to buy such a large boat.|كان هناك حاجة لمبلغ هائل من المال لشراء قارب بهذا الحجم.
+3|indirect|adj.|غير مباشر|He chose to take the most indirect route to the coast.|اختار أن يسلك الطريق الأكثر التفافاً نحو الساحل.
+3|option|n.|خيار|The children were given the option of three houses to pick from.|أُعطي الأطفال خيار الاختيار من بين ثلاثة منازل.
+3|pastime|n.|هواية / تسلية|In the US, baseball is considered a national pastime.|في الولايات المتحدة، تُعد لعبة البيسبول هواية وطنية.
+3|perfect|adj.|مثالي / خالٍ من الأخطاء|She got all the questions right, so her score was perfect.|أجابت على جميع الأسئلة بشكل صحيح، لذا كانت درجتها مثالية.
+3|pinpoint|v.|يحدد الموقع بدقة|The navigation system in my car is able to pinpoint my exact location.|يستطيع نظام الملاحة في سيارتي تحديد موقعي بدقة.
+3|switch|v.|يبدّل / يغيّر|Mom switched the TV station from the news to her favorite show.|غيّرت أمي قناة التلفاز من الأخبار إلى برنامجها المفضل.
+3|thorough|adj.|شامل / دقيق|Tina did a thorough job of cleaning the stains out of the carpet.|قامت تينا بعمل دقيق وشامل في تنظيف البقع من السجادة.
+3|torment|v.|يعذّب / يؤلم|She tormented her little brother by taking his favorite toy.|عذّبت أخاها الصغير بأخذ لعبته المفضلة.
+4|abrupt|adj.|مفاجئ / حاد|When the dancer fell down on her back, the ballet came to an abrupt stop.|عندما سقطت الراقصة على ظهرها، توقف عرض الباليه بشكل مفاجئ.
+4|agony|n.|ألم شديد / عذاب|The boy yelled in agony when the puppy bit him.|صرخ الولد من شدة الألم عندما عضّه الجرو.
+4|assassin|n.|قاتل مأجور / مغتال|An assassin killed Martin Luther King on April 4, 1968.|قتل مغتال مارتن لوثر كينغ في 4 أبريل 1968.
+4|beard|n.|لحية|The farmer had a long beard, as white as snow.|كانت للمزارع لحية طويلة بيضاء كالثلج.
+4|beast|n.|وحش / حيوان مفترس|Tanzania is home to many famous beasts, such as lions, leopards, and hyenas.|تُعد تنزانيا موطناً للعديد من الحيوانات المفترسة الشهيرة مثل الأسود والنمور والضباع.
+4|chapel|n.|كنيسة صغيرة / مصلى|We were married in a small wedding chapel in Las Vegas.|تزوجنا في كنيسة زفاف صغيرة في لاس فيغاس.
+4|commentator|n.|معلّق (إعلامي أو رياضي)|According to many commentators, this winter has been one of the coldest in the last century.|وفقاً للعديد من المعلقين، كان هذا الشتاء من أبرد فصول الشتاء في القرن الماضي.
+4|con|v.|يحتال على / يخدع|It was unfair of the fortune teller to con me out of 500 dollars.|كان من الظلم أن يحتال عليّ العراف ليأخذ 500 دولار.
+4|consensus|n.|إجماع / توافق آراء|The consensus among the children was that ghosts exist.|كان الإجماع بين الأطفال على أن الأشباح موجودة.
+4|conspiracy|n.|مؤامرة|The businessman thought there was a conspiracy among his coworkers to get him fired.|اعتقد رجل الأعمال أن هناك مؤامرة بين زملائه لطرده من العمل.
+4|coup|n.|انقلاب|At the end of the 18th century, Napoleon Bonaparte staged a coup in France.|في نهاية القرن الثامن عشر، نفّذ نابليون بونابرت انقلاباً في فرنسا.
+4|cynical|adj.|متشكك / ساخر|The man became cynical after being lied to many times.|أصبح الرجل متشككاً بعد أن كُذب عليه مرات عديدة.
+4|dome|n.|قبة|I looked up at the dome to admire its beauty.|نظرتُ إلى القبة لأتأمل جمالها.
+4|exclaim|v.|يهتف / يصرخ بانفعال|The singer interrupted the applause to exclaim his thanks after his performance.|قاطع المغني التصفيق ليهتف بالشكر بعد أدائه.
+4|forum|n.|منتدى / ساحة عامة|The scientist shared her research at a special forum in the city.|شاركت العالمة بحثها في منتدى خاص في المدينة.
+4|glamour|n.|بريق / سحر وفخامة|The young woman showed off her glamour during the photo shoot.|أظهرت الشابة بريقها وأناقتها أثناء جلسة التصوير.
+4|harass|v.|يضايق / يتحرش بـ|The young girl would often harass her baby brother.|كانت الفتاة الصغيرة تضايق أخاها الرضيع كثيراً.
+4|illuminate|v.|يضيء / ينير|In order to illuminate the stage, the crew turned on the spotlight.|لإضاءة المسرح، شغّل الطاقم الكشاف الضوئي.
+4|inflame|v.|يؤجّج / يثير الغضب|The tax increase will inflame the public's frustration with the government.|ستؤجج زيادة الضرائب إحباط الجمهور من الحكومة.
+4|melody|n.|لحن|I had the melody of the song stuck in my head all day.|ظل لحن الأغنية عالقاً في رأسي طوال اليوم.
+5|awhile|adv.|لفترة قصيرة|Wait here awhile, and I'll bring some tea.|انتظر هنا لفترة قصيرة وسأحضر بعض الشاي.
+5|cyberspace|n.|الفضاء الإلكتروني|I didn't receive your email. It probably got lost in cyberspace.|لم أستلم بريدك الإلكتروني، ربما ضاع في الفضاء الإلكتروني.
+5|edit|v.|يحرر / ينقّح|She asked her brother to edit her paper before she submitted it to her teacher.|طلبت من أخيها تنقيح ورقتها قبل تسليمها لمعلمتها.
+5|essay|n.|مقال|She had to write a two-page essay for her English class.|كان عليها كتابة مقال من صفحتين لحصة اللغة الإنجليزية.
+5|evaluate|v.|يقيّم|Jo and Ken evaluated the plan and agreed that it would work.|قيّم جو وكين الخطة واتفقا على أنها ستنجح.
+5|faint|v.|يغمى عليه|Carol fainted because she hadn't eaten in over a day.|أُغمي على كارول لأنها لم تأكل منذ أكثر من يوم.
+5|global|adj.|عالمي|Pollution is a global problem.|التلوث مشكلة عالمية.
+5|gymnasium|n.|صالة ألعاب رياضية|When I go to the gymnasium, I use the treadmill for twenty minutes.|عندما أذهب إلى الصالة الرياضية، أستخدم جهاز المشي لمدة عشرين دقيقة.
+5|highlight|v.|يظلّل / يبرز|I read my vocabulary list and highlighted the most difficult words.|قرأتُ قائمة المفردات وظللتُ الكلمات الأصعب.
+5|ignorant|adj.|جاهل (بشيء ما)|I'm a bit ignorant about his theories. Can you explain them to me?|أنا جاهل بعض الشيء بنظرياته، هل يمكنك شرحها لي؟
+5|index|n.|فهرس (في نهاية الكتاب)|If you look in the index, you'll find the right page number.|إذا نظرت في الفهرس، ستجد رقم الصفحة الصحيح.
+5|lecture|n.|محاضرة|His lecture on world hunger was very informative.|كانت محاضرته عن الجوع العالمي غنية جداً بالمعلومات.
+5|moral|n.|عبرة / درس أخلاقي|At the end of the story, the mother explained the moral to her children.|في نهاية القصة، شرحت الأم العبرة لأطفالها.
+5|operate|v.|يعمل / يشغّل|I'm sorry, but the trains are not operating today.|آسف، لكن القطارات لا تعمل اليوم.
+5|private|adj.|خاص / سري|Don't look at my diary! It's private!|لا تنظر إلى مذكراتي! إنها خاصة!
+5|recent|adj.|حديث / قريب العهد|I did not know what had caused his recent behavior.|لم أكن أعرف ما الذي تسبب في سلوكه الأخير.
+5|resolution|n.|قرار شخصي / عزم|At New Year, I made a list of resolutions to help me have a better year.|في رأس السنة، وضعت قائمة بالقرارات لمساعدتي في قضاء عام أفضل.
+5|semester|n.|فصل دراسي|Jack is in his second semester of college.|جاك في فصله الدراسي الثاني بالجامعة.
+5|typewritten|adj.|مطبوع (بالحاسوب أو الآلة الكاتبة)|This is an important, formal project and must be typewritten.|هذا مشروع رسمي مهم ويجب أن يكون مطبوعاً.
+5|weird|adj.|غريب|My best friend's dad is a bit weird.|والد أفضل أصدقائي غريب بعض الشيء.
+6|accustom|v.|يعتاد على / يعوّد|I find it difficult to accustom myself to new time zones when I travel.|أجد صعوبة في تعويد نفسي على المناطق الزمنية الجديدة عندما أسافر.
+6|alpha|n.|القائد / المهيمن في المجموعة|The largest lion was the alpha male of the pack.|كان أكبر الأسود هو الذكر المهيمن في القطيع.
+6|arouse|v.|يثير (اهتماماً أو شعوراً)|The politician's words were meant to arouse the protestors' anger.|كانت كلمات السياسي تهدف إلى إثارة غضب المتظاهرين.
+6|articulate|adj.|فصيح / بليغ|Alfred's friends loved talking to him because he was so articulate and intelligent.|أحب أصدقاء ألفريد التحدث إليه لأنه كان فصيحاً وذكياً جداً.
+6|buzz|v.|يضجّ بالحماس / يطنّ|Seoul buzzes from dawn till dusk.|تضجّ سيول بالنشاط والحماس من الفجر حتى الغسق.
+6|clash|v.|يصطدم / يتعارض / يتشاجر|The sisters often clash over the right way to do things.|غالباً ما تتعارض الأختان حول الطريقة الصحيحة للقيام بالأمور.
+6|classification|n.|تصنيف|According to scientific classification, a platypus is an egg-laying mammal.|وفقاً للتصنيف العلمي، فإن خلد الماء من الثدييات التي تبيض.
+6|cling|v.|يتشبث بـ|A mother sloth will cling tightly to her baby in the treetops.|تتشبث أنثى الكسلان بصغيرها بإحكام في أعالي الأشجار.
+6|compliance|n.|امتثال / التزام|The bratty child never shows compliance with her mother's rules.|لا تُظهر الطفلة المشاكسة أبداً امتثالاً لقواعد والدتها.
+6|comprehend|v.|يفهم / يستوعب|The player could not comprehend why he lost the game.|لم يستطع اللاعب استيعاب سبب خسارته للمباراة.
+6|congregate|v.|يتجمع / يحتشد|Seeing a group of birds congregate in the sky is an awesome sight.|رؤية مجموعة من الطيور تتجمع في السماء منظر مذهل.
+6|custody|n.|وصاية / احتجاز|The prisoners were put in the custody of the jailers.|وُضع السجناء في عهدة السجانين.
+6|disperse|v.|يتفرق / يتشتت|I watched the people disperse in all directions to avoid the charging bull.|شاهدتُ الناس يتفرقون في كل الاتجاهات لتجنب الثور الهائج.
+6|embody|v.|يجسّد / يمثل|Mother Teresa was said to embody goodness and kindness.|قيل إن الأم تيريزا تجسّد الخير واللطف.
+6|empirical|adj.|تجريبي (قائم على الدليل)|Scientists must always find empirical evidence in their work.|يجب على العلماء دائماً إيجاد أدلة تجريبية في عملهم.
+6|exclusion|n.|استبعاد / إقصاء|People gathered together to protest the exclusion of immigrants.|تجمع الناس للاحتجاج على إقصاء المهاجرين.
+6|flock|v.|يتوافد / يتجمع بكثرة|Groups of birds will flock to the river in the spring.|تتوافد أسراب الطيور إلى النهر في فصل الربيع.
+6|graze|v.|يرعى (العشب)|The sheep and goats like to graze on the grass outside the village.|تحب الأغنام والماعز الرعي على العشب خارج القرية.
+6|intelligent|adj.|ذكي|The intelligent student graduated from high school with the highest marks.|تخرج الطالب الذكي من المدرسة الثانوية بأعلى الدرجات.
+6|jungle|n.|أدغال / غابة استوائية|Many kinds of animals, including birds and elephants, live in a jungle.|تعيش أنواع كثيرة من الحيوانات، بما في ذلك الطيور والفيلة، في الأدغال.
+7|account|n.|حساب (مصرفي)|After I paid for the new car, my bank account was nearly empty.|بعد أن دفعتُ ثمن السيارة الجديدة، أصبح حسابي المصرفي شبه فارغ.
+7|architect|n.|مهندس معماري|The plans for building the new home were drawn by a famous architect.|رسم مهندس معماري شهير مخططات بناء المنزل الجديد.
+7|conceal|v.|يخفي|You should conceal your money so no one can take it from you.|يجب أن تخفي مالك حتى لا يتمكن أحد من أخذه منك.
+7|crime|n.|جريمة|Police quickly arrived at the scene of the crime.|وصلت الشرطة بسرعة إلى مسرح الجريمة.
+7|deed|n.|صك ملكية|When she bought the car, she was given a deed to show the car was hers.|عندما اشترت السيارة، أُعطيت صك ملكية يثبت أن السيارة لها.
+7|gratitude|n.|امتنان / شكر|The kids showed Aunt Tess much gratitude for visiting them.|أظهر الأطفال الكثير من الامتنان للعمة تيس لزيارتها لهم.
+7|habitat|n.|موطن طبيعي|Frogs are often found in a wet habitat, such as near a lake or pond.|غالباً ما توجد الضفادع في موطن رطب، مثل قرب بحيرة أو بركة.
+7|intervene|v.|يتدخل (لحل مشكلة)|The students argued until the teacher intervened.|تجادل الطلاب حتى تدخل المعلم.
+7|landmark|n.|مَعلم بارز|The tall tree was used as a landmark for people to find the road to the inn.|استُخدمت الشجرة الطويلة كمَعلم للناس لإيجاد الطريق إلى النزل.
+7|legal|adj.|قانوني|It was not legal for him to drive until he was 18 years old.|لم يكن قانونياً له القيادة حتى بلغ الثامنة عشرة من عمره.
+7|memorable|adj.|لا يُنسى / بارز|The party was memorable; people were still talking about it years later.|كانت الحفلة لا تُنسى؛ فقد ظل الناس يتحدثون عنها بعد سنوات.
+7|oblige|v.|يلزم / يجبر|If I wanted to have playtime, I was obliged to clean my room once a week.|إذا أردتُ وقتاً للعب، كنتُ ملزماً بتنظيف غرفتي مرة أسبوعياً.
+7|offense|n.|مخالفة / جريمة|He was put in jail for two days for the offense.|وُضع في السجن لمدة يومين بسبب المخالفة.
+7|proclaim|v.|يعلن رسمياً|The army general proclaimed that the war was won.|أعلن قائد الجيش رسمياً أن الحرب قد انتهت بالنصر.
+7|rally|n.|تجمع جماهيري|The school had a rally in the gym to support the basketball team.|أقامت المدرسة تجمعاً في الصالة الرياضية لدعم فريق كرة السلة.
+7|resolve|v.|يحل (مشكلة)|She resolved the problem with her children by giving them both a toy.|حلّت المشكلة مع طفليها بإعطاء كل منهما لعبة.
+7|resource|n.|مورد / إمكانيات|The poor man didn't have the resources to feed himself.|لم يكن لدى الرجل الفقير الموارد الكافية لإطعام نفسه.
+7|sentence|n.|حكم قضائي / عقوبة|The sentence for stealing a car is much worse than for stealing candy.|العقوبة على سرقة سيارة أشد بكثير من سرقة الحلوى.
+7|volunteer|v.|يتطوع|Many people volunteered to help the adults learn to read.|تطوع كثير من الناس لمساعدة الكبار على تعلم القراءة.
+7|witness|n.|شاهد (عيان)|The woman was the only witness of the horrible crime.|كانت المرأة الشاهدة الوحيدة على الجريمة المروعة.
+8|access|n.|حق الدخول / وصول|The manager was the only person with access to the password.|كان المدير الشخص الوحيد الذي يملك صلاحية الوصول إلى كلمة المرور.
+8|conduct|n.|سلوك / تصرف|She was punished for her bad conduct.|عوقبت بسبب سلوكها السيئ.
+8|constant|adj.|مستمر / دائم|The television at home is in constant use.|التلفاز في المنزل قيد الاستخدام المستمر.
+8|crack|n.|شق / صدع|The old window was covered with cracks.|كانت النافذة القديمة مليئة بالشقوق.
+8|device|n.|جهاز / أداة|A thermometer is a device that tells temperature.|ميزان الحرارة هو جهاز يقيس درجة الحرارة.
+8|enclose|v.|يحيط بـ / يغلف|The cows in the field were enclosed by a fence.|كانت الأبقار في الحقل محاطة بسياج.
+8|grip|v.|يمسك بإحكام|I was scared, so I gripped my older sister's hand.|كنتُ خائفاً، لذا أمسكتُ بيد أختي الكبرى بإحكام.
+8|halt|v.|يتوقف فجأة|The criminal halted when he saw the police coming.|توقف المجرم فجأة عندما رأى الشرطة قادمة.
+8|impending|adj.|وشيك / قادم لا محالة|The student was nervous about her impending test.|كانت الطالبة متوترة بشأن اختبارها الوشيك.
+8|influence|v.|يؤثر على|My friend influenced my decision to attend Terrance University.|أثّر صديقي على قراري بالالتحاق بجامعة تيرانس.
+8|law|n.|قانون|The students learned about different laws during social studies class.|تعلّم الطلاب عن القوانين المختلفة في حصة الدراسات الاجتماعية.
+8|mode|n.|وضع (تشغيل)|Melissa turned the TV to quiet mode while she talked on the phone.|حوّلت ميليسا التلفاز إلى الوضع الصامت أثناء حديثها على الهاتف.
+8|perspire|v.|يتعرق|I usually perspire a lot when I am at athletics practice.|عادةً ما أتعرق كثيراً أثناء تمرين ألعاب القوى.
+8|replace|v.|يستبدل|I replaced the tire on my car because it was flat.|استبدلتُ إطار سيارتي لأنه كان مثقوباً.
+8|snap|v.|ينكسر فجأة بصوت حاد|I took the drumstick and snapped it with my hands.|أخذتُ عصا الطبل وكسرتها فجأة بيديّ.
+8|sly|adj.|ماكر / مخادع|The sly fox stole the eggs from the nest.|سرق الثعلب الماكر البيض من العش.
+8|tend|v.|يميل إلى|My mom tends to buy me the perfect gift each Christmas.|تميل أمي إلى شراء الهدية المثالية لي كل عام.
+8|valid|adj.|صالح / منطقي|The expert's opinion on the subject was more valid than others.|كان رأي الخبير في الموضوع أكثر منطقية من غيره.
+8|version|n.|نسخة / رواية|She read the students a British version of the Chinese fairy tale.|قرأت للطلاب نسخة بريطانية من الحكاية الخرافية الصينية.
+8|whatsoever|adj.|إطلاقاً / على الإطلاق|The boy had no idea whatsoever how to finish the story.|لم تكن لدى الولد أي فكرة على الإطلاق عن كيفية إنهاء القصة.
+9|alongside|adv.|بجانب / جنباً إلى جنب|We work alongside each other in the office.|نعمل جنباً إلى جنب في المكتب.
+9|appetite|n.|شهية|Tom has a big appetite. He eats all the time.|يمتلك توم شهية كبيرة، فهو يأكل طوال الوقت.
+9|assist|v.|يساعد|Andrew assisted me with my homework.|ساعدني أندرو في واجبي المنزلي.
+9|breeze|n.|نسيم (ريح خفيفة)|The breeze caused the leaves to fall off the tree.|تسبب النسيم في تساقط الأوراق عن الشجرة.
+9|defy|v.|يتحدى / يعصي|The students got into trouble for defying their teacher's rules.|وقع الطلاب في ورطة بسبب عصيانهم لقواعد معلمهم.
+9|display|v.|يعرض / يظهر|The museum displayed many wonderful paintings.|عرض المتحف العديد من اللوحات الرائعة.
+9|efficient|adj.|فعّال / كفء|My car is very efficient. I rarely have to buy gas.|سيارتي فعّالة جداً؛ نادراً ما أضطر لشراء الوقود.
+9|feeble|adj.|ضعيف / واهن|The boy was too feeble to carry the object very far.|كان الولد ضعيفاً جداً بحيث لم يستطع حمل الشيء لمسافة بعيدة.
+9|forgive|v.|يسامح|Sandra forgave Peter after he said he was sorry.|سامحت ساندرا بيتر بعد أن اعتذر.
+9|lively|adj.|نشيط / مفعم بالحيوية|Jennifer is very lively: she's always running and playing.|جينيفر نشيطة جداً؛ فهي تركض وتلعب دائماً.
+9|majestic|adj.|مهيب / فخم|The rich people lived in a big, majestic house.|عاش الأثرياء في منزل كبير ومهيب.
+9|nor|conj.|ولا|I eat neither apples nor oranges. I don't like either one.|لا آكل التفاح ولا البرتقال، فأنا لا أحب أياً منهما.
+9|outraged|adj.|غاضب بشدة|My father was outraged when he saw that I had crashed his car.|غضب أبي بشدة عندما رأى أنني حطمتُ سيارته.
+9|pessimistic|adj.|متشائم|John is pessimistic. He always thinks something bad will happen.|جون متشائم؛ فهو يظن دائماً أن شيئاً سيئاً سيحدث.
+9|relationship|n.|علاقة|The teacher was proud of her good relationship with the students.|كانت المعلمة فخورة بعلاقتها الجيدة مع الطلاب.
+9|slap|v.|يصفع|Out of anger, Helen slapped Eunice on the face.|بدافع الغضب، صفعت هيلين يونيس على وجهها.
+9|smash|v.|يحطم (إلى قطع صغيرة)|Jacob smashed the window with a rock.|حطم جاكوب النافذة بحجر.
+9|successful|adj.|ناجح|My father is a successful businessman.|أبي رجل أعمال ناجح.
+9|wage|n.|أجر / راتب|The wages I receive from my job are really great!|الأجور التي أتقاضاها من وظيفتي رائعة حقاً!
+9|whereas|conj.|بينما / في حين أن|My sister loves horror movies, whereas I prefer comedies.|تحب أختي أفلام الرعب، بينما أفضل أنا الأفلام الكوميدية.
+10|animate|adj.|حي / ذو روح|Rocks and machines are not animate things.|الصخور والآلات ليست كائنات حية.
+10|classify|v.|يصنّف|The biologist classified the plant as a completely new species.|صنّف عالم الأحياء النبات كنوع جديد تماماً.
+10|concede|v.|يعترف / يسلّم بـ|The student conceded that he had cheated on the test.|اعترف الطالب بأنه غشّ في الاختبار.
+10|concept|n.|مفهوم / فكرة|I learned some concepts about molecules before working in the science lab.|تعلمتُ بعض المفاهيم عن الجزيئات قبل العمل في مختبر العلوم.
+10|construct|v.|يبني / يشيد|The men used wood and metal to construct a house.|استخدم الرجال الخشب والمعدن لبناء منزل.
+10|decade|n.|عقد (عشر سنوات)|She celebrated her three decades of work with the company.|احتفلت بمرور ثلاثة عقود على عملها مع الشركة.
+10|diagram|n.|رسم تخطيطي|By following the diagram, I was able to put the desk together.|باتباع الرسم التخطيطي، تمكنتُ من تركيب المكتب.
+10|ferry|n.|عبّارة (قارب ركاب)|The ferry took the people across the lake.|نقلت العبّارة الناس عبر البحيرة.
+10|handy|adj.|مفيد / عملي|An eraser is handy if you make a lot of mistakes.|الممحاة مفيدة إذا كنت ترتكب الكثير من الأخطاء.
+10|isolate|v.|يعزل / يفصل|The teacher isolated the bad child from the class before talking with her.|عزلت المعلمة الطفلة المشاغبة عن الصف قبل التحدث معها.
+10|longing|n.|شوق / رغبة شديدة|Since he skipped breakfast, he had a longing for food all morning.|بما أنه فوت الإفطار، شعر برغبة شديدة في الطعام طوال الصباح.
+10|numerous|adj.|عديد / كثير|It was hard to drive fast since there were numerous holes in the road.|كان من الصعب القيادة بسرعة لوجود العديد من الحفر في الطريق.
+10|particle|n.|جسيم / ذرة صغيرة|The bottles of wine were covered in a layer of dust particles.|كانت الزجاجات مغطاة بطبقة من جسيمات الغبار.
+10|plea|n.|التماس / مناشدة|The poor, hungry man made a plea for food.|قدّم الرجل الفقير الجائع مناشدة للحصول على الطعام.
+10|refrain|v.|يمتنع عن|The doctor asked Mary to refrain from eating fast food as part of her diet.|طلب الطبيب من ماري الامتناع عن أكل الوجبات السريعة ضمن حميتها.
+10|review|n.|مراجعة / فحص رسمي|The government ordered a careful review of the economic situation.|أمرت الحكومة بمراجعة دقيقة للوضع الاقتصادي.
+10|sophisticated|adj.|مثقف / متطور / راقٍ|Jake is one of the most sophisticated people I've ever met.|جيك واحد من أكثر الأشخاص ثقافة ورقياً ممن قابلتهم على الإطلاق.
+10|surrender|v.|يستسلم / يسلّم|The thief surrendered the money to the police when he was caught.|سلّم اللص المال للشرطة عندما قُبض عليه.
+10|upright|adj.|منتصب / مستقيم|Meerkats can't walk like humans, but they can stand upright.|لا تستطيع حيوانات الميركات المشي كالبشر، لكنها تستطيع الوقوف منتصبة.
+10|worthwhile|adj.|قيّم / يستحق العناء|On his visit to Canada, he realized studying English was worthwhile.|في زيارته لكندا، أدرك أن دراسة الإنجليزية أمر يستحق العناء.
+11|alliance|n.|تحالف|The junior executives formed an alliance with each other.|شكّل المديرون المبتدئون تحالفاً مع بعضهم البعض.
+11|applause|n.|تصفيق|At the end of his speech, everyone burst into loud applause.|في نهاية خطابه، انفجر الجميع بتصفيق حار.
+11|armed|adj.|مسلّح|The robber was armed with a gun.|كان اللص مسلحاً بمسدس.
+11|authoritative|adj.|موثوق / رسمي|This book is an authoritative source on ancient Egypt's Queen Nefertiti.|هذا الكتاب مصدر موثوق عن الملكة المصرية القديمة نفرتيتي.
+11|bravery|n.|شجاعة|The books commended the general's bravery.|أشادت الكتب بشجاعة الجنرال.
+11|ceremony|n.|مراسم / احتفال رسمي|Tom and Amy's marriage ceremony is in June.|مراسم زواج توم وإيمي في شهر يونيو.
+11|culture|n.|ثقافة|Ancient Mexican culture is renowned for its architecture.|تشتهر الثقافة المكسيكية القديمة بهندستها المعمارية.
+11|defense|n.|دفاع|The air force works in defense of its country.|تعمل القوات الجوية للدفاع عن بلادها.
+11|detail|n.|تفصيل|Jane told Ben all the details of her trip to China.|أخبرت جين بن بكل تفاصيل رحلتها إلى الصين.
+11|diverse|adj.|متنوع|Big cities have diverse populations with people of different races and ages.|تمتلك المدن الكبرى سكاناً متنوعين من أعراق وأعمار مختلفة.
+11|enchant|v.|يسحر / يفتن|The beautiful woman enchanted everybody in the room.|فتنت المرأة الجميلة كل من في الغرفة.
+11|equip|v.|يجهّز / يزوّد|Steve was equipped with the tools needed to do the job.|كان ستيف مجهزاً بالأدوات اللازمة لإنجاز المهمة.
+11|exception|n.|استثناء|Most students thought the test was hard, but Tim was the exception.|اعتقد معظم الطلاب أن الاختبار كان صعباً، لكن تيم كان الاستثناء.
+11|genre|n.|نوع (فني أو أدبي)|She is considered a master in the comedy genre.|تُعد بارعة في نوع الكوميديا.
+11|impact|n.|تأثير / أثر|My grandmother had a great impact on my life.|كان لجدتي تأثير كبير على حياتي.
+11|lure|v.|يغري / يستدرج|The store lures people in with big signs that say "Sale!"|يستدرج المتجر الناس بلافتات كبيرة مكتوب عليها "تخفيضات!".
+11|obstacle|n.|عقبة / عائق|Climbing over the giant rock was the biggest obstacle for the hikers.|كان تسلق الصخرة العملاقة أكبر عقبة أمام المتنزهين.
+11|shelter|n.|مأوى / ملجأ|The frog took shelter from the storm in a nearby hole.|احتمى الضفدع من العاصفة في حفرة قريبة.
+11|supply|v.|يزوّد / يمدّ بـ|The water heater supplied the house with warm water.|زوّد سخان المياه المنزل بالماء الدافئ.
+11|vain|adj.|مغرور (بمظهره)|Rebecca is so vain that she looks at herself in every mirror.|ريبيكا مغرورة جداً لدرجة أنها تنظر إلى نفسها في كل مرآة.
+12|alternative|n.|بديل|Her first plan to make extra money seemed weak, so she chose an alternative.|بدت خطتها الأولى لكسب مال إضافي ضعيفة، لذا اختارت بديلاً.
+12|avenue|n.|جادة / شارع واسع|Drive down this avenue and then turn left to get to the park.|قُد السيارة في هذا الشارع الواسع ثم انعطف يساراً للوصول إلى الحديقة.
+12|belly|n.|بطن|His belly was full because he had eaten a lot of food.|كان بطنه ممتلئاً لأنه أكل الكثير من الطعام.
+12|bid|n.|محاولة / سعي|He made a bid to become the university's next president.|قام بمحاولة ليصبح الرئيس القادم للجامعة.
+12|blow|v.|يهبّ / ينفخ|The wind is blowing very hard today. We should stay inside.|تهب الرياح بقوة شديدة اليوم؛ يجب أن نبقى في الداخل.
+12|conflict|n.|صراع / نزاع|The two nations had a conflict over which one could use the water in the river.|نشب صراع بين الدولتين حول من يحق له استخدام مياه النهر.
+12|continent|n.|قارة|Asia is the largest continent.|آسيا هي أكبر قارة.
+12|current|n.|تيار (ماء أو هواء)|The ocean currents took the ship far off into the sea.|أخذت تيارات المحيط السفينة بعيداً في البحر.
+12|disrespect|n.|قلة احترام|He showed disrespect by arguing with his boss during a meeting.|أظهر قلة احترام بمجادلة مديره أثناء الاجتماع.
+12|enthusiasm|n.|حماس|The crowd showed their enthusiasm for the soccer team by cheering loudly.|أظهر الجمهور حماسه لفريق كرة القدم بالهتاف بصوت عالٍ.
+12|harsh|adj.|قاسٍ / خشن|The desert can be a very harsh environment.|يمكن أن تكون الصحراء بيئة قاسية جداً.
+12|lean|v.|يتكئ / يميل|The woman leaned against the counter because she was tired.|اتكأت المرأة على المنضدة لأنها كانت متعبة.
+12|meantime|n.|الأثناء (الوقت الفاصل)|Ted began setting the table. In the meantime, I began preparing the food.|بدأ تيد بترتيب الطاولة، وفي هذه الأثناء بدأتُ بتحضير الطعام.
+12|mischief|n.|شقاوة / أذى عمدي|Ben was up to mischief when he persuaded Ken to paint his face.|كان بن يخطط للشقاوة عندما أقنع كين بطلاء وجهه.
+12|muscle|n.|عضلة|She went to the gym in order to make her muscles stronger.|ذهبت إلى النادي الرياضي لتقوية عضلاتها.
+12|rescue|v.|ينقذ|The firefighter rescued the man from the burning building.|أنقذ رجل الإطفاء الرجل من المبنى المحترق.
+12|succession|n.|تتابع / سلسلة|The student said the letters of the alphabet in succession.|نطق الطالب حروف الأبجدية بالتتابع.
+12|terrain|n.|تضاريس / أرض|The terrain below was rocky and full of hills.|كانت التضاريس في الأسفل صخرية ومليئة بالتلال.
+12|timid|adj.|خجول / جبان|The timid child hides behind her mother whenever she sees a stranger.|تختبئ الطفلة الخجولة خلف أمها كلما رأت غريباً.
+12|violence|n.|عنف|The boy hit his brother in an act of violence.|ضرب الولد أخاه في عمل عنيف.
+13|affect|v.|يؤثر على|The student's poor attitude affected the other students in the class.|أثّر سلوك الطالب السيئ على الطلاب الآخرين في الصف.
+13|autograph|n.|توقيع (شخص مشهور)|Everybody wanted the movie star's autograph.|أراد الجميع الحصول على توقيع نجم السينما.
+13|bead|n.|قطرة صغيرة / خرزة|Beads of water collected on the outside of the glass.|تجمّعت قطرات الماء على السطح الخارجي للكوب.
+13|brew|v.|يعدّ (القهوة أو الشاي)|Please brew a fresh pot of coffee.|من فضلك أعدّ إبريقاً طازجاً من القهوة.
+13|charm|v.|يسحر / يأسر بجاذبيته|Gail charmed everyone with her humorous stories.|أسرت غيل الجميع بقصصها المضحكة.
+13|destiny|n.|قدر / مصير|It was his destiny to become a great singer.|كان قدره أن يصبح مغنياً عظيماً.
+13|equipment|n.|معدات / أجهزة|The factory produces a wide range of high-tech equipment.|ينتج المصنع مجموعة واسعة من المعدات عالية التقنية.
+13|horn|n.|بوق / منبه صوتي|The boy honked his horn as he rode his bicycle past the house.|ضغط الولد على بوق دراجته أثناء مروره بالمنزل.
+13|irritable|adj.|سريع الغضب / متوتر|She is irritable when she doesn't get enough sleep.|تصبح سريعة الغضب عندما لا تحصل على قسط كافٍ من النوم.
+13|lag|v.|يتخلف عن / يتأخر|The girl on rollerblades lagged behind the little girl on the bicycle.|تخلّفت الفتاة التي ترتدي الزلاجات خلف الفتاة الصغيرة على الدراجة.
+13|nightmare|n.|كابوس|The girl was scared to go back to sleep because she had had a nightmare.|خافت الفتاة من العودة للنوم لأنها رأت كابوساً.
+13|nutritious|adj.|مغذٍّ / صحي|Mangoes are one of the most nutritious fruits in the world.|المانجو واحدة من أكثر الفواكه المغذية في العالم.
+13|protein|n.|بروتين|Fish and beef are good sources of protein.|السمك ولحم البقر مصدران جيدان للبروتين.
+13|signature|n.|توقيع|I put my signature at the end of the letter.|وضعتُ توقيعي في نهاية الرسالة.
+13|stuff|n.|أغراض / أشياء|We gave a lot of stuff to the charity.|تبرعنا بالكثير من الأغراض للجمعية الخيرية.
+13|subconscious|adj.|لا واعٍ / باطني|Breathing is one of the subconscious things that the body does.|التنفس أحد الأمور اللاواعية التي يقوم بها الجسم.
+13|van|n.|شاحنة صغيرة (فان)|The delivery company uses large vans to deliver packages.|تستخدم شركة التوصيل شاحنات صغيرة كبيرة لتوصيل الطرود.
+13|warn|v.|يحذر|The lifeguard warned people to stay away from the rough ocean.|حذر المنقذ الناس من الاقتراب من المحيط الهائج.
+13|workout|n.|تمرين رياضي|She doesn't do her workout on the weekends.|لا تمارس تمرينها الرياضي في عطلة نهاية الأسبوع.
+13|zoom|v.|ينطلق بسرعة كبيرة|The cars zoomed along the road.|انطلقت السيارات بسرعة كبيرة على طول الطريق.
+14|brick|n.|طوبة / لبنة|There were several bricks scattered on the ground.|كانت هناك عدة قطع من الطوب متناثرة على الأرض.
+14|crumble|v.|يتفتت / ينهار|The old house's walls crumbled into a pile of rock and wood.|انهارت جدران المنزل القديم وتحولت إلى كومة من الصخور والخشب.
+14|dough|n.|عجين|I made heart-shaped cookies from the dough.|صنعتُ بسكويتاً على شكل قلب من العجين.
+14|express|v.|يعبّر عن|The nurse expressed her sympathy for the sick patient.|عبّرت الممرضة عن تعاطفها مع المريض.
+14|fist|n.|قبضة اليد|The bully made a fist and threatened to hit the small boy.|أحكم المتنمر قبضته وهدد بضرب الولد الصغير.
+14|flexible|adj.|مرن|The tree branch was so flexible it could be bent into a circle and not break.|كان غصن الشجرة مرناً جداً بحيث يمكن ثنيه على شكل دائرة دون أن ينكسر.
+14|flush|v.|يحمرّ وجهه|After the long race, the runner's face was flushed.|بعد السباق الطويل، احمرّ وجه العدّاء.
+14|injure|v.|يجرح / يصيب|The car crash injured two people.|أصاب حادث السيارة شخصين.
+14|lump|n.|كتلة صغيرة|The artist took a lump of clay and turned it into a beautiful pot.|أخذ الفنان كتلة من الطين وحوّلها إلى وعاء جميل.
+14|mixture|n.|خليط / مزيج|The walls were built using a mixture of water, rock, and dirt.|بُنيت الجدران باستخدام خليط من الماء والصخور والتراب.
+14|reconcile|v.|يتصالح|After arguing, the two friends were reconciled with each other.|بعد الجدال، تصالح الصديقان مع بعضهما البعض.
+14|ruin|v.|يدمر / يفسد|Our walk in the park was ruined by the sudden rain.|أفسد المطر المفاجئ نزهتنا في الحديقة.
+14|shatter|v.|يتحطم (إلى شظايا)|When the ball hit the window, the glass shattered.|عندما أصابت الكرة النافذة، تحطم الزجاج إلى شظايا.
+14|shutter|n.|مصراع النافذة|Mr. Smith closed the shutters every night to make his bedroom dark.|كان السيد سميث يغلق مصاريع النوافذ كل ليلة لجعل غرفة نومه مظلمة.
+14|sift|v.|ينخل|The baker sifted the flour into a large bowl.|نخل الخباز الدقيق في وعاء كبير.
+14|slight|adj.|طفيف / بسيط|There was only a slight change in the little boy's height.|كان هناك تغير طفيف فقط في طول الولد الصغير.
+14|sparkle|v.|يتلألأ / يبرق|The stars sparkled in the winter night's sky.|تلألأت النجوم في سماء ليلة الشتاء.
+14|sprinkle|v.|يرشّ|He sprinkled the pasta with salt and black pepper.|رشّ الملح والفلفل الأسود على المعكرونة.
+14|stale|adj.|بائت / غير طازج|The cookies sat on the table so long that they became stale.|بقي البسكويت على الطاولة لفترة طويلة حتى أصبح بائتاً.
+14|utter|v.|ينطق / يتفوه بـ|The lost boy was so scared that he could barely utter a single word.|كان الولد التائه خائفاً جداً لدرجة أنه بالكاد استطاع نطق كلمة واحدة.
+15|although|conj.|على الرغم من أن|Although she was late, her friends gave her a warm welcome.|على الرغم من تأخرها، استقبلها أصدقاؤها بترحيب حار.
+15|apply|v.|يضع / يطبّق|She always applies makeup to her face before going outside.|تضع دائماً المكياج على وجهها قبل الخروج.
+15|await|v.|ينتظر|The players awaited the referee's decision.|انتظر اللاعبون قرار الحكم.
+15|beloved|adj.|محبوب / عزيز|The boy took a nap next to his beloved cat.|أخذ الولد قيلولة بجانب قطته المحبوبة.
+15|climate|n.|مناخ|The climate in the desert is very hot.|المناخ في الصحراء حار جداً.
+15|complain|v.|يشكو / يتذمر|The workers complained that they were being treated unfairly.|شكا العمال من أنهم يعاملون بشكل غير عادل.
+15|confuse|v.|يربك / يحيّر|The sign confused the traveler because it pointed in two directions.|أربكت اللافتة المسافر لأنها أشارت إلى اتجاهين.
+15|due|adj.|مستحق / مقرر (موعده)|The papers were due on the 19th.|كان موعد تسليم الأوراق في التاسع عشر.
+15|establish|v.|يؤسس / ينشئ|He wanted to establish a club for people to help the Earth.|أراد تأسيس نادٍ للأشخاص لمساعدة كوكب الأرض.
+15|furnace|n.|فرن تدفئة / أتون|Mr. Jones came to fix the furnace.|جاء السيد جونز لإصلاح فرن التدفئة.
+15|leash|n.|مقود (حبل للحيوان)|Dogs must wear a leash to keep them from running away.|يجب أن ترتدي الكلاب مقوداً لمنعها من الهرب.
+15|mature|v.|ينضج / يكبر|When they matured, they became as tall as their parents.|عندما نضجوا، أصبحوا بنفس طول والديهم.
+15|measure|v.|يقيس|The scientists carefully measured the amount of chemicals in the tubes.|قاس العلماء بعناية كمية المواد الكيميائية في الأنابيب.
+15|midst|n.|وسط / خضم|She was in the midst of cleaning when the telephone rang.|كانت في خضم التنظيف عندما رن الهاتف.
+15|misery|n.|بؤس / معاناة شديدة|There was a lot of misery after Sam lost his dog.|كان هناك الكثير من البؤس بعد أن فقد سام كلبه.
+15|powerless|adj.|عاجز / بلا حول|I fear my father is powerless now.|أخشى أن أبي عاجز الآن.
+15|prior|adj.|سابق / قبلي|Ron had to wait since he arrived prior to the scheduled meeting time.|اضطر رون للانتظار لأنه وصل قبل الموعد المحدد للاجتماع.
+15|research|n.|بحث علمي|Scientists did a lot of research on the subject of blood type.|أجرى العلماء الكثير من الأبحاث حول موضوع فصيلة الدم.
+15|spaceship|n.|مركبة فضائية|Many people want to travel into space by spaceship.|يريد الكثير من الناس السفر إلى الفضاء بمركبة فضائية.
+15|variety|n.|تنوع / تشكيلة|There are a variety of flowers at the shop.|توجد تشكيلة متنوعة من الزهور في المتجر.
+16|altogether|adv.|تماماً / كلياً|The company stopped using sugar altogether in its food.|توقفت الشركة تماماً عن استخدام السكر في طعامها.
+16|bind|v.|يربط / يوحّد|The victims of the flood were bound by their need to help each other.|وحّدت الحاجة إلى مساعدة بعضهم البعض ضحايا الفيضان.
+16|bruise|n.|كدمة|She got a bruise on her knee from falling down.|أُصيبت بكدمة في ركبتها بسبب السقوط.
+16|custom|n.|عادة / عرف|It is a custom that the bride and groom have the first dance.|من العادات أن يؤدي العروس والعريس الرقصة الأولى.
+16|disobedient|adj.|عاصٍ / غير مطيع|The disobedient children didn't listen to their mother and had an accident.|لم يستمع الأطفال غير المطيعين إلى أمهم وتعرضوا لحادث.
+16|foresee|v.|يتوقع / يتنبأ بـ|The teacher didn't foresee any problems with his large class.|لم يتوقع المعلم أي مشاكل مع صفه الكبير.
+16|glimpse|v.|يلمح|She glimpsed outside the window as the plane was about to land.|لمحت خارج النافذة بينما كانت الطائرة على وشك الهبوط.
+16|hoop|n.|طوق / حلقة (كرة السلة)|The boys tried to toss the ball through the basketball hoop.|حاول الأولاد رمي الكرة عبر طوق كرة السلة.
+16|misfortune|n.|سوء حظ / مصيبة|His family helped him when he encountered misfortune.|ساعدته عائلته عندما واجه سوء الحظ.
+16|negative|adj.|سلبي|She doesn't like to say negative things about her friends.|لا تحب قول أشياء سلبية عن أصدقائها.
+16|per|prep.|لكل|It costs eight dollars per person to watch the baseball game.|تبلغ التكلفة ثمانية دولارات لكل شخص لمشاهدة مباراة البيسبول.
+16|plead|v.|يتوسل / يرجو|He pleaded for his parents to let him go to the soccer game.|توسل لوالديه للسماح له بالذهاب إلى مباراة كرة القدم.
+16|rip|v.|يمزق|She ripped the paper in half by accident.|مزقت الورقة إلى نصفين عن طريق الخطأ.
+16|sake|n.|أجل / مصلحة|The parents worked hard for their children's sake.|عمل الوالدان بجد من أجل مصلحة أطفالهما.
+16|scrape|v.|يكشط / يخدش|I accidentally scraped the paint off the side of the car.|خدشتُ الطلاء عن جانب السيارة عن طريق الخطأ.
+16|source|n.|مصدر|The river was the source of drinking water for the village.|كان النهر مصدر مياه الشرب للقرية.
+16|stern|adj.|صارم / حازم|The stern teacher didn't allow the students to speak during class.|لم يسمح المعلم الصارم للطلاب بالتحدث أثناء الحصة.
+16|stitch|v.|يخيط / يقطب|My grandmother stitched the pieces together to make a big blanket.|خاطت جدتي القطع معاً لصنع بطانية كبيرة.
+16|thump|n.|صوت ارتطام مكتوم|They heard the thump when the bowling ball hit the floor.|سمعوا صوت ارتطام عندما سقطت كرة البولينغ على الأرض.
+16|vehement|adj.|منفعل / غاضب بشدة|Gina was vehement when she found out that Liz was bad in school.|كانت جينا غاضبة بشدة عندما علمت أن ليز كانت سيئة في المدرسة.
+17|ailing|adj.|مريض / عليل|Antonio's ailing health caused his head to hurt.|تسببت صحة أنطونيو العليلة في ألم برأسه.
+17|alike|adj.|متشابه|The brothers looked so much alike that it was impossible to tell them apart.|بدا الأخوان متشابهين جداً لدرجة استحال التمييز بينهما.
+17|appall|v.|يروّع / يثير الاشمئزاز|Minerva was appalled when she read the email from her enemy.|صُدمت مينيرفا باشمئزاز عندما قرأت البريد الإلكتروني من عدوها.
+17|bathe|v.|يستحم|The mermaid bathed herself in the ocean.|استحمت حورية البحر في المحيط.
+17|bounds|n.|حدود|If your ball lands outside the lines, it's out of bounds.|إذا سقطت كرتك خارج الخطوط، فهي خارج الحدود.
+17|critique|v.|ينتقد / يقيّم|My job is to critique the food at various restaurants.|وظيفتي هي تقييم ونقد الطعام في مختلف المطاعم.
+17|demography|n.|علم السكان (الديموغرافيا)|If you study demography, you'll see huge population growth in some areas.|إذا درست علم السكان، سترى نمواً سكانياً هائلاً في بعض المناطق.
+17|diagnosis|n.|تشخيص (طبي)|The vet's diagnosis was that our dog had a broken leg.|كان تشخيص الطبيب البيطري أن ساق كلبنا مكسورة.
+17|dip|n.|انخفاض / تراجع|The economy experienced a dip in the 1930s, leading many workers to lose jobs.|شهد الاقتصاد تراجعاً في ثلاثينيات القرن الماضي مما أدى لفقدان كثيرين وظائفهم.
+17|distress|n.|كرب / ضيق شديد|We were in great distress when our home was destroyed during the hurricane.|كنا في كرب شديد عندما دُمّر منزلنا خلال الإعصار.
+17|fever|n.|حمى / ارتفاع حرارة|He had to miss school because he was sick with a fever.|اضطر للتغيب عن المدرسة لأنه كان مريضاً بالحمى.
+17|grim|adj.|قاتم / مقلق / كئيب|The boy made the grim discovery that he had accidentally deleted his homework.|اكتشف الولد بقلق أنه حذف واجبه المنزلي عن طريق الخطأ.
+17|gut|n.|أمعاء / بطن|Thousands of bacteria live in your gut and help you digest food.|تعيش آلاف البكتيريا في أمعائك وتساعدك على هضم الطعام.
+17|helmet|n.|خوذة|When exploring underground caves, it is important to always wear a helmet.|عند استكشاف الكهوف تحت الأرض، من المهم دائماً ارتداء خوذة.
+17|herb|n.|عشبة|I couldn't decide which herb I wanted to buy at the market.|لم أستطع تحديد أي عشبة أريد شراءها من السوق.
+17|militant|adj.|متشدد / عدواني|The woman delivered an angry, militant speech on the floor of the legislature.|ألقت المرأة خطاباً غاضباً ومتشدداً في قاعة المجلس التشريعي.
+17|miracle|n.|معجزة|A miracle happened when Rosalita won over 60 million dollars in the lottery.|حدثت معجزة عندما فازت روزاليتا بأكثر من 60 مليون دولار.
+17|mourn|v.|ينعى / يحزن على فقيد|The entire family mourned their grandfather's death together.|حزنت العائلة بأكملها معاً على وفاة جدهم.
+17|nonsense|n.|هراء / كلام فارغ|The baby was talking nonsense into the phone.|كان الطفل يتحدث بكلام غير مفهوم في الهاتف.
+17|physician|n.|طبيب|The physician was a friendly man who did his best with all of his patients.|كان الطبيب رجلاً ودوداً يبذل قصارى جهده مع جميع مرضاه.
+18|accent|n.|لهجة / لكنة|The new teacher's accent was clearly a German one.|كانت لهجة المعلم الجديد ألمانية بوضوح.
+18|barber|n.|حلاق|My hair is getting much too long. I'd better go to the barber's shop.|أصبح شعري طويلاً جداً؛ من الأفضل أن أذهب إلى محل الحلاق.
+18|basement|n.|قبو / طابق سفلي|They turned their basement into a game room.|حوّلوا قبو منزلهم إلى غرفة ألعاب.
+18|blank|adj.|فارغ / خالٍ|She got a blank piece of paper to draw on.|أحضرت ورقة فارغة لترسم عليها.
+18|blink|v.|يرمش (بعينيه)|I blinked many times so that my eyes could adjust to the bright light.|رمشتُ مرات عديدة حتى تتكيف عيناي مع الضوء الساطع.
+18|choir|n.|جوقة (مجموعة غناء)|He had choir practice every day after school.|كان لديه تدريب جوقة كل يوم بعد المدرسة.
+18|comic|adj.|كوميدي / مضحك|The comic actor was famous for his jokes.|كان الممثل الكوميدي مشهوراً بنكاته.
+18|complicate|v.|يعقّد|The bad weather complicated finishing the job quickly.|عقّد الطقس السيئ إنهاء العمل بسرعة.
+18|decline|v.|يرفض بأدب|She declined his offer to pay for her dinner.|رفضت بأدب عرضه لدفع ثمن عشائها.
+18|errand|n.|مهمة قصيرة / مشوار|He couldn't go to practice because he had several errands to do.|لم يستطع الذهاب للتمرين لأنه كان لديه عدة مشاوير للقيام بها.
+18|glove|n.|قفاز|When it gets cold, I always put on a pair of gloves.|عندما يبرد الجو، أرتدي دائماً زوجاً من القفازات.
+18|hermit|n.|ناسك / منعزل|The hermit lived a simple life in a small cave in the forest.|عاش الناسك حياة بسيطة في كهف صغير في الغابة.
+18|justly|adv.|بعدل / بإنصاف|We justly decided to give the prize to him.|قررنا بإنصاف أن نمنحه الجائزة.
+18|leather|n.|جلد (مدبوغ)|He got a new leather jacket for his birthday.|حصل على سترة جلدية جديدة في عيد ميلاده.
+18|ponder|v.|يتأمل / يفكر بعمق|She sat in the park and pondered her problem.|جلست في الحديقة وتأملت في مشكلتها.
+18|reserve|v.|يحجز|He reserved a table at the busy restaurant.|حجز طاولة في المطعم المزدحم.
+18|script|n.|نص (مسرحية أو فيلم)|He read the script of the play three times.|قرأ نص المسرحية ثلاث مرات.
+18|search|v.|يبحث عن|I searched the newspaper for a new job.|بحثتُ في الصحيفة عن وظيفة جديدة.
+18|slam|v.|يغلق بقوة وصوت عالٍ|She slammed the book shut after she finished reading it.|أغلقت الكتاب بقوة بعد أن انتهت من قراءته.
+18|staircase|n.|درج (داخلي)|The staircase leads directly into the kitchen.|يؤدي الدرج مباشرة إلى المطبخ.
+19|afflicted|adj.|مصاب / يعاني من|He was afflicted by pain in his right arm.|كان يعاني من ألم في ذراعه اليمنى.
+19|aisle|n.|ممر (بين المقاعد)|They were told to clear the aisle because the plane was about to land.|طُلب منهم إخلاء الممر لأن الطائرة كانت على وشك الهبوط.
+19|atmosphere|n.|الغلاف الجوي|Scientists worry that harmful substances are hurting the atmosphere.|يقلق العلماء من أن المواد الضارة تضر بالغلاف الجوي.
+19|author|n.|مؤلف / كاتب|The author was hard at work on his next novel.|كان المؤلف يعمل بجد على روايته القادمة.
+19|breakdown|n.|عطل / انهيار|Her car had a breakdown, and she wasn't sure how to fix it.|تعطلت سيارتها ولم تكن متأكدة من كيفية إصلاحها.
+19|cargo|n.|شحنة / بضائع منقولة|The large airplane carried heavy cargo across the ocean.|حملت الطائرة الكبيرة شحنة ثقيلة عبر المحيط.
+19|chapter|n.|فصل (في كتاب)|I read the first chapter of the novel before going to sleep.|قرأتُ الفصل الأول من الرواية قبل النوم.
+19|connect|v.|يربط / يصل|This bridge will connect the two islands.|سيربط هذا الجسر بين الجزيرتين.
+19|etc.|abbr.|إلخ (وغير ذلك)|We packed apples, oranges, bananas, etc., for the picnic.|حزمنا التفاح والبرتقال والموز إلخ من أجل النزهة.
+19|flip|v.|يقلب (بسرعة)|She had to flip the pancake so it wouldn't burn.|اضطرت لقلب الفطيرة حتى لا تحترق.
+19|idle|adj.|خامل / عاطل عن العمل|The machines sat idle while the factory was closed.|بقيت الآلات متوقفة بينما كان المصنع مغلقاً.
+19|notify|v.|يُخطر / يُبلغ|Please notify the office if your phone number changes.|يرجى إبلاغ المكتب إذا تغير رقم هاتفك.
+19|pea|n.|بازلاء|My little brother likes eating green peas with rice.|يحب أخي الصغير أكل البازلاء الخضراء مع الأرز.
+19|raisin|n.|زبيب|She added sweet raisins to the oatmeal cookies.|أضافت الزبيب الحلو إلى بسكويت الشوفان.
+19|retain|v.|يحتفظ بـ|Good notes help students retain what they learn in class.|تساعد الملاحظات الجيدة الطلاب على الاحتفاظ بما يتعلمونه في الصف.
+19|state|v.|يصرّح / يذكر|Please state your name clearly at the start of the recording.|يرجى ذكر اسمك بوضوح في بداية التسجيل.
+19|tray|n.|صينية|The flight attendant handed me a tray with lunch on it.|ناولتني مضيفة الطيران صينية عليها الغداء.
+19|unfortunate|adj.|مؤسف / سيئ الحظ|It was unfortunate that our flight was delayed by fog.|كان من المؤسف أن رحلتنا تأخرت بسبب الضباب.
+19|vivid|adj.|حيّ / واضح جداً|She still has vivid memories of her first trip abroad.|لا تزال لديها ذكريات حية عن أول رحلة لها إلى الخارج.
+19|vomit|v.|يتقيأ|The rough sea made several passengers feel sick and vomit.|جعل البحر الهائج عدة ركاب يشعرون بالغثيان ويتقيؤون.
+20|ambition|n.|طموح|Her ambition is to climb the highest peak on every continent.|طموحها هو تسلق أعلى قمة في كل قارة.
+20|ambulance|n.|سيارة إسعاف|An ambulance arrived quickly to take the injured hiker to the hospital.|وصلت سيارة الإسعاف بسرعة لنقل المتنزه المصاب إلى المستشفى.
+20|ankle|n.|كاحل|He twisted his ankle while jogging on the rocky trail.|التوى كاحله أثناء الهرولة على المسار الصخري.
+20|cabin|n.|كوخ خشبي|We stayed in a cozy wooden cabin near the base of the mountain.|أقمنا في كوخ خشبي مريح بالقرب من سفح الجبل.
+20|calendar|n.|تقويم / روزنامة|She marked the date of her expedition on the wall calendar.|حددت تاريخ رحلتها الاستكشافية على تقويم الحائط.
+20|calorie|n.|سعرة حرارية|Hiking uphill burns a large number of calories.|يحرق المشي صعوداً عدداً كبيراً من السعرات الحرارية.
+20|cave|n.|كهف|The hikers rested inside a dry cave during the rainstorm.|استراح المتنزهون داخل كهف جاف خلال العاصفة المطرية.
+20|constantly|adv.|باستمرار / دائماً|The weather in the mountains is constantly changing.|الطقس في الجبال يتغير باستمرار.
+20|contingent|adj.|مشروط / معتمد على|Our outdoor trip is contingent on good weather.|تعتمد رحلتنا الخارجية على تحسن الطقس.
+20|deadline|n.|موعد نهائي|We worked late to finish the report before the Friday deadline.|عملنا حتى وقت متأخر لإنهاء التقرير قبل الموعد النهائي يوم الجمعة.
+20|exert|v.|يبذل (جهداً)|You have to exert a lot of energy to reach the summit.|عليك أن تبذل الكثير من الطاقة للوصول إلى القمة.
+20|flank|n.|جانب / خاصرة (جبل أو جسم)|The climbers set up camp on the eastern flank of the mountain.|نصب المتسلقون مخيمهم على الجانب الشرقي من الجبل.
+20|fond|adj.|مغرم بـ / محب لـ|She is very fond of hiking and camping in nature.|إنها مغرمة جداً بالمشي والتخييم في الطبيعة.
+20|forbid|v.|يمنع / يحرم|The park rules forbid lighting fires during dry weather.|تمنع قواعد الحديقة إشعال النار في الطقس الجاف.
+20|haul|v.|يجرّ / يسحب (شيئاً ثقيلاً)|It took three people to haul the heavy supply sled up the hill.|استغرق الأمر ثلاثة أشخاص لسحب زلاجة الإمدادات الثقيلة إلى أعلى التل.
+20|impair|v.|يضعف / يضر بـ|Lack of sleep can impair your ability to make safe decisions.|يمكن لقلة النوم أن تضعف قدرتك على اتخاذ قرارات آمنة.
+20|impatient|adj.|نافد الصبر / متعجل|The impatient traveler kept checking his watch at the gate.|ظل المسافر نافد الصبر ينظر إلى ساعته عند البوابة.
+20|mid|adj.|منتصف|They reached the shelter by mid afternoon.|وصلوا إلى المأوى بحلول منتصف بعد الظهر.
+20|nutrition|n.|تغذية|Good nutrition is essential for athletes training for a climb.|التغذية الجيدة ضرورية للرياضيين الذين يتدربون على التسلق.
+20|optimist|n.|متفائل|Even during the storm, the optimist believed the sun would come out.|حتى أثناء العاصفة، آمن المتفائل بأن الشمس ستشرق.
+21|background|n.|خلفية (شخصية أو ثقافية)|The job applicant had a strong background in finance.|كان لدى المتقدم للوظيفة خلفية قوية في مجال التمويل.
+21|bait|n.|طُعم (للصيد أو الاستدراج)|The fisherman put a worm on his hook as bait.|وضع الصياد دودة على الصنارة كطُعم.
+21|chronicle|n.|سجل تاريخي / وقائع|The old book is a chronicle of the kingdom's early kings.|الكتاب القديم هو سجل تاريخي لملوك المملكة الأوائل.
+21|copper|n.|نحاس|Pennies used to be made mostly of copper.|كانت عملات البنس تُصنع في الغالب من النحاس.
+21|disease|n.|مرض|Clean water helps prevent the spread of disease.|يساعد الماء النظيف على منع انتشار الأمراض.
+21|folklore|n.|تراث شعبي / فلكلور|Every culture has rich folklore passed down through generations.|لكل ثقافة تراث شعبي غني ينتقل عبر الأجيال.
+21|infect|v.|يعدي / يصيب بعدوى|Dirty water can infect people with serious illnesses.|يمكن للمياه الملوثة أن تصيب الناس بأمراض خطيرة.
+21|itch|v.|يحك / يسبب حكة|The mosquito bite on my arm began to itch.|بدأت لدغة البعوضة على ذراعي تسبب الحكة.
+21|literature|n.|الأدب|She studied classic English literature at university.|درست الأدب الإنجليزي الكلاسيكي في الجامعة.
+21|millennium|n.|ألفية (ألف عام)|The ancient temple has stood for more than a millennium.|صمد المعبد القديم لأكثر من ألف عام.
+21|myth|n.|أسطورة / خرافة|We read a famous Greek myth about a winged horse.|قرأنا أسطورة يونانية شهيرة عن حصان مجنح.
+21|promote|v.|يروّج لـ / يعزز|The campaign aims to promote reading among young children.|تهدف الحملة إلى تعزيز القراءة بين الأطفال الصغار.
+21|relate|v.|يروي / يربط بين|The grandfather loved to relate stories from his youth.|أحب الجد أن يروي قصصاً من شبابه.
+21|religion|n.|دين / ديانة|Respect for every religion is important in a diverse society.|احترام كل دين أمر مهم في مجتمع متنوع.
+21|sum|n.|مبلغ / مجموع|He deposited a large sum of money into his savings account.|أودع مبلغاً كبيراً من المال في حساب التوفير الخاص به.
+21|teller|n.|صراف (في بنك)|The bank teller counted the bills carefully.|عدّ صراف البنك الأوراق النقدية بعناية.
+21|trustworthy|adj.|جدير بالثقة|You can share your secret with her because she is very trustworthy.|يمكنك مشاركة سرك معها لأنها جديرة جداً بالثقة.
+21|update|v.|يحدّث|Please update your software to fix the security issue.|يرجى تحديث برنامجك لإصلاح المشكلة الأمنية.
+21|vein|n.|وريد|Veins carry blood back toward the heart.|تنقل الأوردة الدم عائداً نحو القلب.
+21|venom|n.|سم (الأفعى أو العقرب)|The scientist studied how snake venom affects the body.|درس العالم كيف يؤثر سم الأفعى على الجسم.
+22|charity|n.|إحسان / جمعية خيرية|They donated warm blankets to a local charity.|تبرعوا ببطانيات دافئة لجمعية خيرية محلية.
+22|commerce|n.|تجارة|The new harbor boosted commerce between the two nations.|عزز الميناء الجديد التجارة بين الدولتين.
+22|condemn|v.|يدين / يستنكر|The judge condemned the thief's selfish actions.|أدان القاضي أفعال اللص الأنانية.
+22|cozy|adj.|مريح ودافئ|We sat by the fireplace in the cozy living room.|جلسنا بجانب المدفأة في غرفة المعيشة الدافئة والمريحة.
+22|deplete|v.|يستنزف / ينفد|Overfishing can quickly deplete the ocean's fish supply.|يمكن للصيد الجائر أن يستنزف مخزون الأسماك في المحيط بسرعة.
+22|economy|n.|اقتصاد|Tourism plays a major role in the island's economy.|تلعب السياحة دوراً رئيسياً في اقتصاد الجزيرة.
+22|empire|n.|إمبراطورية|The Roman Empire stretched across Europe and North Africa.|امتدت الإمبراطورية الرومانية عبر أوروبا وشمال إفريقيا.
+22|goods|n.|بضائع / سلع|The train carried manufactured goods to the port.|حمل القطار البضائع المصنّعة إلى الميناء.
+22|heed|v.|يصغي لـ / يأخذ بعين الاعتبار|Drivers should heed the warning signs on the mountain road.|يجب على السائقين الانتباه إلى لافتات التحذير على الطريق الجبلي.
+22|hitchhike|v.|يسافر باستيقاف السيارات مجاناً|It can be unsafe to hitchhike alone at night.|قد يكون من غير الآمن استيقاف السيارات للسفر بمفردك ليلاً.
+22|mock|v.|يسخر من|It is unkind to mock someone for making a mistake.|من غير اللطيف السخرية من شخص ما لارتكابه خطأً.
+22|neutral|adj.|محايد|Switzerland remained neutral during the war.|بقيت سويسرا محايدة خلال الحرب.
+22|persecute|v.|يضطهد|The cruel ruler tried to persecute anyone who disagreed with him.|حاول الحاكم القاسي اضطهاد كل من اختلف معه.
+22|pity|n.|شفقة / رحمة|She felt deep pity for the stray puppy in the rain.|شعرت بشفقة عميقة تجاه الجرو الضال تحت المطر.
+22|reduce|v.|يقلل / يخفض|Turning off unused lights helps reduce electricity bills.|يساعد إطفاء الأنوار غير المستخدمة في خفض فواتير الكهرباء.
+22|scribe|n.|كاتب / ناسخ (في العصور القديمة)|The royal scribe recorded all the king's laws on scrolls.|دوّن الكاتب الملكي جميع قوانين الملك على مخطوطات.
+22|temper|n.|مزاج / حدة طبع|He had to learn to control his quick temper.|كان عليه أن يتعلم كيف يتحكم في حدة طبعه.
+22|throne|n.|عرش|The young prince sat upon the golden throne.|جلس الأمير الشاب على العرش الذهبي.
+22|unity|n.|وحدة / تلاحم|The speech inspired a strong sense of unity among the citizens.|ألهم الخطاب شعوراً قوياً بالوحدة بين المواطنين.
+22|victor|n.|منتصر / فائز|The crowd cheered loudly for the victor of the match.|هتف الجمهور بصوت عالٍ للمنتصر في المباراة.
+23|accurate|adj.|دقيق / صحيح|The weather forecast was surprisingly accurate today.|كانت توقعات الطقس دقيقة بشكل مفاجئ اليوم.
+23|analyze|v.|يحلل|Scientists analyze fossils to learn about prehistoric life.|يحلل العلماء الأحافير للتعرف على الحياة قبل التاريخ.
+23|asteroid|n.|كويكب|Many scientists believe an asteroid hit Earth millions of years ago.|يعتقد كثير من العلماء أن كويكباً ضرب الأرض قبل ملايين السنين.
+23|controversy|n.|جدل / خلاف|The new building project caused a lot of controversy in town.|أثار مشروع البناء الجديد الكثير من الجدل في البلدة.
+23|evolve|v.|يتطور (عبر الزمن)|Species evolve slowly to adapt to their environment.|تتطور الأنواع ببطء للتكيف مع بيئتها.
+23|factor|n.|عامل / عنصر مؤثر|Diet is an important factor in maintaining good health.|النظام الغذائي عامل مهم في الحفاظ على صحة جيدة.
+23|genetic|adj.|وراثي / جيني|Some traits, like eye color, are purely genetic.|بعض الصفات، مثل لون العين، وراثية بحتة.
+23|genome|n.|جينوم (المجموع الوراثي)|Researchers mapped the complete genome of the rare bird.|رسم الباحثون خريطة الجينوم الكامل للطائر النادر.
+23|identical|adj.|متطابق|The two paintings looked almost identical.|بدت اللوحتان متطابقتين تقريباً.
+23|intellectual|adj.|فكري / ذهني|Chess is an intellectual game that requires careful planning.|الشطرنج لعبة فكرية تتطلب تخطيطاً دقيقاً.
+23|majority|n.|أغلبية|The majority of students voted to hold the event outdoors.|صوّتت أغلبية الطلاب لإقامة الفعالية في الهواء الطلق.
+23|mammal|n.|ثديي (حيوان من الثدييات)|Whales and dolphins are mammals that live in the ocean.|الحيتان والدلافين من الثدييات التي تعيش في المحيط.
+23|multiply|v.|يتكاثر / يتضاعف|Bacteria can multiply very rapidly in warm conditions.|يمكن للبكتيريا أن تتكاثر بسرعة كبيرة في الظروف الدافئة.
+23|offspring|n.|نسل / صغار|The mother bird worked all day to feed her offspring.|عملت الأم الطائر طوال اليوم لإطعام صغارها.
+23|pesticide|n.|مبيد حشري|Organic farms avoid using chemical pesticides on their crops.|تتجنب المزارع العضوية استخدام المبيدات الحشرية الكيميائية على محاصيلها.
+23|regulate|v.|ينظم / يضبط|The government passed a law to regulate factory emissions.|أقرت الحكومة قانوناً لتنظيم انبعاثات المصانع.
+23|reinforce|v.|يعزز / يقوي|Steel beams were added to reinforce the old bridge.|أُضيفت عوارض فولاذية لتقوية الجسر القديم.
+23|stricken|adj.|منكوب / مصاب|Aid workers rushed to help the drought-stricken region.|هرع عمال الإغاثة لمساعدة المنطقة المنكوبة بالجفاف.
+23|vast|adj.|شاسع / واسع جداً|The explorers crossed a vast desert of golden sand.|عبر المستكشفون صحراء شاسعة من الرمال الذهبية.
+23|vegetarian|n.|نباتي (لا يأكل اللحم)|As a vegetarian, she eats plenty of beans, grains, and vegetables.|بصفتها نباتية، تأكل الكثير من البقوليات والحبوب والخضروات.
+24|bowl|n.|وعاء / سلطانية|She ate a warm bowl of soup for lunch.|تناولت وعاءً دافئاً من الحساء على الغداء.
+24|cooking|n.|الطبخ / الطهي|My grandfather taught me the basics of traditional cooking.|علمني جدي أساسيات الطبخ التقليدي.
+24|dense|adj.|كثيف|The hikers walked slowly through the dense forest.|مشى المتنزهون ببطء عبر الغابة الكثيفة.
+24|dignity|n.|كرامة / وقار|Every person deserves to be treated with respect and dignity.|يستحق كل إنسان أن يُعامل باحترام وكرامة.
+24|dominate|v.|يهيمن على / يسيطر|Tall pine trees dominate the mountain landscape.|تهيمن أشجار الصنوبر الطويلة على المنظر الجبلي.
+24|earthen|adj.|ترابي / فخاري|They stored cool drinking water in an earthen jar.|خزّنوا مياه الشرب الباردة في جرة فخارية.
+24|hostile|adj.|عدائي / معادٍ|The travelers faced a hostile environment in the icy mountains.|واجه المسافرون بيئة معادية في الجبال الجليدية.
+24|incorrect|adj.|غير صحيح / خاطئ|Two of my answers on the math quiz were incorrect.|كانت اثنتان من إجاباتي في اختبار الرياضيات غير صحيحتين.
+24|intake|n.|كمية مستهلكة / مدخول|Doctors advise reducing your daily intake of salt.|ينصح الأطباء بتقليل استهلاكك اليومي من الملح.
+24|likewise|adv.|كذلك / بالمثل|She loves classical music, and her brother feels likewise.|تحب الموسيقى الكلاسيكية، ويشعر أخوها بالمثل.
+24|machine|n.|آلة / ماكينة|The sewing machine made fixing the dress much faster.|جعلت آلة الخياطة إصلاح الفستان أسرع بكثير.
+24|medication|n.|دواء / علاج|Remember to take your medication after dinner.|تذكر أن تتناول دواءك بعد العشاء.
+24|obscure|adj.|غامض / غير معروف|The scholar found an obscure poem written centuries ago.|عثر الباحث على قصيدة غير معروفة كُتبت قبل قرون.
+24|oppress|v.|يضطهد / يظلم|Unfair laws were used to oppress the local villagers.|استُخدمت قوانين ظالمة لاضطهاد القرويين المحليين.
+24|peel|v.|يقشّر|You should peel the orange before eating it.|يجب أن تقشّر البرتقالة قبل أكلها.
+24|prescription|n.|وصفة طبية|I went to the pharmacy to pick up my prescription.|ذهبتُ إلى الصيدلية لصرف وصفتي الطبية.
+24|progress|n.|تقدم / تطور|She has made remarkable progress in speaking English.|أحرزت تقدماً ملحوظاً في التحدث باللغة الإنجليزية.
+24|sandy|adj.|رملي|We walked barefoot along the warm, sandy beach.|مشينا حفاة على طول الشاطئ الرملي الدافئ.
+24|shortage|n.|نقص / شحّ|The dry summer caused a serious water shortage.|تسبب الصيف الجاف في نقص خطير في المياه.
+24|skillful|adj.|ماهر / بارع|The skillful carpenter built a sturdy oak table.|بنى النجار الماهر طاولة متينة من خشب البلوط.
+25|aircraft|n.|طائرة / مركبة جوية|The new aircraft can fly across the ocean without stopping.|يمكن للطائرة الجديدة التحليق عبر المحيط دون توقف.
+25|celebrity|n.|شخصية مشهورة|Fans gathered outside the hotel hoping to see the celebrity.|تجمع المعجبون خارج الفندق على أمل رؤية الشخصية المشهورة.
+25|concrete|n.|خرسانة / إسمنت|The foundation of the building is made of solid concrete.|أساس المبنى مصنوع من الخرسانة الصلبة.
+25|decisive|adj.|حاسم / قاطع|The captain made a decisive move that saved the ship.|اتخذ القبطان خطوة حاسمة أنقذت السفينة.
+25|esteemed|adj.|موقّر / محترم|She is an esteemed professor of biology at the university.|إنها أستاذة موقرة لعلم الأحياء في الجامعة.
+25|ethical|adj.|أخلاقي|Doctors must follow strict ethical standards in their work.|يجب على الأطباء اتباع معايير أخلاقية صارمة في عملهم.
+25|extinct|adj.|منقرض|Dinosaurs have been extinct for millions of years.|انقرضت الديناصورات منذ ملايين السنين.
+25|hardy|adj.|قوي التحمل / صلب|Only hardy plants can survive the freezing mountain winters.|فقط النباتات قوية التحمل يمكنها النجاة من شتاء الجبال المتجمد.
+25|institute|n.|معهد / مؤسسة علمية|He works as a researcher at a marine biology institute.|يعمل كباحث في معهد لعلم الأحياء البحرية.
+25|jealousy|n.|غيرة|His jealousy of his brother's success caused arguments.|تسببت غيرته من نجاح أخيه في حدوث خلافات.
+25|migrate|v.|يهاجر (الطيور أو الناس)|Many birds migrate south when winter approaches.|تهاجر العديد من الطيور جنوباً عندما يقترب الشتاء.
+25|nurture|v.|يرعى / يربي|Parents nurture their children with love and care.|يرعى الوالدان أطفالهما بالحب والاهتمام.
+25|overhead|adv.|فوق الرأس / في الأعلى|We heard a flock of geese flying overhead.|سمعنا سرباً من الإوز يحلق فوق رؤوسنا.
+25|principle|n.|مبدأ|Honesty is a core principle in our family.|الصدق مبدأ أساسي في عائلتنا.
+25|rural|adj.|ريفي|They left the noisy city to live in a peaceful rural area.|غادروا المدينة الصاخبة للعيش في منطقة ريفية هادئة.
+25|secluded|adj.|منعزل / هادئ|We found a secluded beach far away from the crowds.|وجدنا شاطئاً منعزلاً بعيداً عن الحشود.
+25|species|n.|نوع (بيولوجي)|Scientists discovered a new species of frog in the rainforest.|اكتشف العلماء نوعاً جديداً من الضفادع في الغابة المطيرة.
+25|swamp|n.|مستنقع|Alligators and turtles live in the muddy swamp.|تعيش التماسيح والسلاحف في المستنقع الموحل.
+25|traverse|v.|يعبر / يجتاز|The explorers had to traverse a steep mountain range.|اضطر المستكشفون لاجتياز سلسلة جبال شديدة الانحدار.
+25|zoology|n.|علم الحيوان|Because she loves wildlife, she decided to major in zoology.|لأنها تحب الحياة البرية، قررت التخصص في علم الحيوان.
+26|accordingly|adv.|وبناءً على ذلك / وفقاً لذلك|The forecast predicted snow, so we dressed accordingly.|توقعت النشرة تساقط الثلوج، لذا ارتدينا ملابسنا وفقاً لذلك.
+26|anchor|n.|مرساة (السفينة)|The sailors dropped the heavy anchor into the bay.|ألقى البحارة المرساة الثقيلة في الخليج.
+26|cause|n.|سبب / قضية|Scientists are studying the main cause of the disease.|يدرس العلماء السبب الرئيسي للمرض.
+26|context|n.|سياق|You can often guess a word's meaning from its context.|يمكنك غالباً تخمين معنى الكلمة من سياقها.
+26|designate|v.|يعيّن / يخصص|The city will designate this area as a public park.|ستخصص المدينة هذه المنطقة كحديقة عامة.
+26|distort|v.|يشوّه / يحرّف|The curved mirror began to distort my reflection.|بدأت المرآة المنحنية تشوّه انعكاس صورتي.
+26|dock|n.|رصيف الميناء|The fishing boat was tied safely to the wooden dock.|كان قارب الصيد مربوطاً بأمان إلى الرصيف الخشبي.
+26|energy|n.|طاقة|Solar panels turn sunlight into electrical energy.|تحوّل الألواح الشمسية ضوء الشمس إلى طاقة كهربائية.
+26|frequent|adj.|متكرر|She makes frequent visits to her grandmother's house.|تقوم بزيارات متكررة إلى منزل جدتها.
+26|gears|n.|تروس (ميكانيكية)|My bicycle has ten gears to help me climb steep hills.|تمتلك دراجتي عشرة تروس لمساعدتي على تسلق التلال شديدة الانحدار.
+26|genuine|adj.|أصلي / حقيقي|The museum confirmed that the ancient coin was genuine.|أكد المتحف أن العملة القديمة أصلية.
+26|grease|n.|شحم / زيت ثقيل|The mechanic wiped the dark grease off his hands.|مسح الميكانيكي الشحم الداكن عن يديه.
+26|knowledge|n.|معرفة / علم|Reading books every day expands your knowledge of the world.|توسّع قراءة الكتب يومياً معرفتك بالعالم.
+26|omit|v.|يحذف / يغفل|Please do not omit your phone number on the application.|يرجى عدم إغفال رقم هاتفك في الاستمارة.
+26|offset|v.|يعوّض / يوازن|Planting trees helps offset carbon emissions.|تساعد زراعة الأشجار في تعويض انبعاثات الكربون.
+26|overlap|v.|يتداخل|My math class and soccer practice overlap by ten minutes.|تتداخل حصة الرياضيات وتمرين كرة القدم لعشر دقائق.
+26|secondhand|adj.|مستعمل|He bought a secondhand guitar that still sounded great.|اشترى غيتاراً مستعملاً لا يزال صوته رائعاً.
+26|skill|n.|مهارة|Cooking well is a valuable life skill.|الطبخ الجيد مهارة حياتية قيّمة.
+26|slot|n.|فتحة / شق|Insert the coin into the slot on the vending machine.|أدخل العملة في الفتحة الموجودة في آلة البيع.
+26|tactic|n.|تكتيك / خطة|The coach changed his tactic during the second half of the game.|غيّر المدرب تكتيكه خلال الشوط الثاني من المباراة.
+27|beneficial|adj.|مفيد / نافع|Regular walking is very beneficial for your heart.|المشي المنتظم مفيد جداً لقلبك.
+27|birthplace|n.|مسقط الرأس / موطن النشأة|Greece is considered the birthplace of democracy.|تُعد اليونان موطن نشأة الديمقراطية.
+27|capacity|n.|سعة / قدرة استيعابية|The stadium has a seating capacity of fifty thousand people.|تبلغ السعة الاستيعابية للملعب خمسين ألف شخص.
+27|comparative|adj.|مقارن / نسبي|She is taking a course in comparative literature.|تدرس مقرراً في الأدب المقارن.
+27|comprehensive|adj.|شامل / متكامل|The guide provides a comprehensive overview of the city.|يقدم الدليل نظرة عامة شاملة عن المدينة.
+27|conserve|v.|يحافظ على / يرشد الاستهلاك|We must conserve water during the dry summer months.|يجب أن نحافظ على المياه خلال أشهر الصيف الجافة.
+27|crucial|adj.|حاسم / بالغ الأهمية|Clean air is crucial for all living organisms.|الهواء النظيف بالغ الأهمية لجميع الكائنات الحية.
+27|cumulative|adj.|تراكمي|The cumulative effect of daily practice is remarkable.|الأثر التراكمي للممارسة اليومية مذهل.
+27|deposit|n.|رواسب / وديعة|Miners found a rich deposit of iron ore underground.|عثر عمال المناجم على رواسب غنية من خام الحديد تحت الأرض.
+27|distribute|v.|يوزّع|Volunteers helped distribute food boxes to families.|ساعد المتطوعون في توزيع صناديق الطعام على الأسر.
+27|equator|n.|خط الاستواء|Countries near the equator have warm weather all year.|تتمتع الدول القريبة من خط الاستواء بطقس دافئ طوال العام.
+27|exotic|adj.|غريب / غير مألوف|The botanical garden grows exotic flowers from the tropics.|تزرع الحديقة النباتية أزهاراً غريبة من المناطق الاستوائية.
+27|federal|adj.|فدرالي / اتحادي|The federal government funds national parks across the country.|تموّل الحكومة الفدرالية المتنزهات الوطنية في جميع أنحاء البلاد.
+27|formation|n.|تشكيل / تكوين|Wind and water shaped this unusual rock formation.|شكّلت الرياح والمياه هذا التكوين الصخري غير المعتاد.
+27|frequency|n.|تردد / معدل تكرار|The frequency of buses increases during rush hour.|يزداد معدل تكرار الحافلات خلال ساعة الذروة.
+27|objective|n.|هدف / غاية|Our main objective is to protect the endangered forest.|هدفنا الرئيسي هو حماية الغابة المهددة.
+27|oxygen|n.|أكسجين|Trees produce oxygen that humans and animals breathe.|تنتج الأشجار الأكسجين الذي يتنفسه البشر والحيوانات.
+27|rainforest|n.|غابة مطيرة|The Amazon rainforest is home to thousands of plant species.|تُعد غابة الأمازون المطيرة موطناً لآلاف الأنواع النباتية.
+27|strategy|n.|استراتيجية / خطة|We need a clear strategy to reduce plastic waste.|نحتاج إلى استراتيجية واضحة لتقليل النفايات البلاستيكية.
+27|wooded|adj.|مشجّر / كثيف الأشجار|Their cabin sits on a quiet, wooded hillside.|يقع كوخهم على سفح تل هادئ وكثيف الأشجار.
+28|avail|v.|يفيد / يجدي نفعاً|They tried to stop the flood, but their efforts did not avail.|حاولوا إيقاف الفيضان، لكن جهودهم لم تجدِ نفعاً.
+28|define|v.|يعرّف / يحدد|Please define the key terms at the beginning of your essay.|يرجى تعريف المصطلحات الأساسية في بداية مقالك.
+28|dread|v.|يخشى / يرهب|Many people dread speaking in front of a huge crowd.|يخشى الكثير من الناس التحدث أمام حشد ضخم.
+28|expand|v.|يتوسع / يمتد|The company plans to expand its business into Asia.|تخطط الشركة لتوسيع أعمالها في آسيا.
+28|fundamental|adj.|أساسي / جوهري|Reading and writing are fundamental skills for education.|القراءة والكتابة مهارتان أساسيتان للتعليم.
+28|horrifying|adj.|مروع / مخيف جداً|The survivors told horrifying stories about the earthquake.|روى الناجون قصصاً مروعة عن الزلزال.
+28|incredulous|adj.|غير مصدّق / متشكك|She gave him an incredulous look when he told the tall tale.|رمقته بنظرة غير مصدقة عندما روى الحكاية المبالغ فيها.
+28|linger|v.|يبقى / يطيل البقاء|The sweet smell of baked apples seemed to linger in the kitchen.|بدا أن رائحة التفاح المخبوز الحلوة باقية في المطبخ.
+28|organism|n.|كائن حي|Every living organism needs water to survive.|يحتاج كل كائن حي إلى الماء للبقاء على قيد الحياة.
+28|paraphrase|v.|يعيد الصياغة|Try to paraphrase the paragraph in your own words.|حاول إعادة صياغة الفقرة بكلماتك الخاصة.
+28|plague|n.|طاعون / وباء|The ancient city suffered terribly during the plague.|عانت المدينة القديمة بشدة خلال فترة الطاعون.
+28|presently|adv.|حالياً / عما قريب|The doctor is busy now, but she will see you presently.|الطبيبة مشغولة الآن، لكنها ستراك عما قريب.
+28|random|adj.|عشوائي|The computer picked a random number between one and ten.|اختار الحاسوب رقماً عشوائياً بين واحد وعشرة.
+28|riot|n.|شغب / اضطراب عنيف|Police arrived quickly to restore order after the riot.|وصلت الشرطة بسرعة لاستعادة النظام بعد أعمال الشغب.
+28|scribble|v.|يخربش / يكتب بسرعة|He had to scribble down the phone number before he forgot it.|اضطر لكتابة رقم الهاتف بسرعة قبل أن ينساه.
+28|shrine|n.|ضريح / مزار مقدس|Tourists visited the peaceful wooden shrine in the mountains.|زار السياح المزار الخشبي الهادئ في الجبال.
+28|solitude|n.|عزلة / خلوة|Sometimes I enjoy a quiet hour of solitude in the garden.|أستمتع أحياناً بساعة هادئة من العزلة في الحديقة.
+28|stark|adj.|صارخ / قاحل / واضح تماماً|There was a stark contrast between the bright sun and dark shadows.|كان هناك تباين صارخ بين الشمس الساطعة والظلال الداكنة.
+28|summon|v.|يستدعي|The king decided to summon his advisors to the hall.|قرر الملك استدعاء مستشاريه إلى القاعة.
+28|worsen|v.|يسوء / يتفاقم|Without proper care, the infection could quickly worsen.|بدون رعاية مناسبة، قد تتفاقم العدوى بسرعة.
+29|automobile|n.|سيارة|The invention of the automobile changed how people travel.|غيّر اختراع السيارة الطريقة التي يسافر بها الناس.
+29|candidate|n.|مرشح|Each candidate gave a five-minute speech before the vote.|ألقى كل مرشح خطاباً مدته خمس دقائق قبل التصويت.
+29|confidential|adj.|سري / خاص|The medical records of every patient are strictly confidential.|السجلات الطبية لكل مريض سرية للغاية.
+29|corporate|adj.|مؤسسي / خاص بالشركات|She works in the corporate headquarters downtown.|تعمل في المقر الرئيسي للشركة في وسط المدينة.
+29|enhance|v.|يحسّن / يعزز|Fresh herbs will enhance the flavor of the soup.|ستعزز الأعشاب الطازجة نكهة الحساء.
+29|era|n.|عصر / حقبة|We are living in the era of rapid digital communication.|نحن نعيش في عصر التواصل الرقمي السريع.
+29|guideline|n.|إرشاد / توجيه|Please follow every safety guideline in the laboratory.|يرجى اتباع كل إرشاد للسلامة في المختبر.
+29|incorporate|v.|يدمج / يضمّن|The designer will incorporate solar panels into the roof.|سيدمج المصمم الألواح الشمسية في السقف.
+29|interact|v.|يتفاعل|Students learn faster when they interact with each other.|يتعلم الطلاب بشكل أسرع عندما يتفاعلون مع بعضهم البعض.
+29|interval|n.|فاصل زمني / فترة|Trains depart from this station at ten-minute intervals.|تغادر القطارات هذه المحطة بفاصل زمني قدره عشر دقائق.
+29|mobile|adj.|متنقل / محمول|A mobile clinic brings healthcare to remote villages.|تجلب العيادة المتنقلة الرعاية الصحية إلى القرى النائية.
+29|modify|v.|يعدّل|We had to modify the car's engine to run on solar power.|اضطررنا لتعديل محرك السيارة ليعمل بالطاقة الشمسية.
+29|parallel|adj.|موازٍ|The train tracks run parallel to the highway.|تمتد سكة القطار بشكل موازٍ للطريق السريع.
+29|phenomenon|n.|ظاهرة|The northern lights are a breathtaking natural phenomenon.|الشفق القطبي ظاهرة طبيعية تخطف الأنفاس.
+29|pollute|v.|يلوّث|Factories must not pollute the air or nearby rivers.|يجب ألا تلوّث المصانع الهواء أو الأنهار القريبة.
+29|ridicule|v.|يسخر من / يستهزئ|At first, some people tried to ridicule the inventor's idea.|في البداية، حاول بعض الناس السخرية من فكرة المخترع.
+29|solar|adj.|شمسي|Solar energy is clean and renewable.|الطاقة الشمسية نظيفة ومتجددة.
+29|territory|n.|إقليم / منطقة نفوذ|Wolves fiercely protect their hunting territory.|تحمي الذئاب منطقة صيدها بشراسة.
+29|tournament|n.|بطولة / مسابقة|Our school won first place in the regional chess tournament.|فازت مدرستنا بالمركز الأول في بطولة الشطرنج الإقليمية.
+29|transportation|n.|مواصلات / نقل|Public transportation helps reduce traffic jams in big cities.|تساعد المواصلات العامة على تقليل الازدحام المروري في المدن الكبرى.
+30|bill|n.|فاتورة / مشروع قانون|The waiter brought the bill after we finished dessert.|أحضر النادل الفاتورة بعد أن انتهينا من الحلوى.
+30|boundary|n.|حد / فاصل|The river forms a natural boundary between the two countries.|يشكّل النهر حداً طبيعياً بين البلدين.
+30|chaos|n.|فوضى عارمة|The sudden power outage caused chaos at the busy intersection.|تسبب انقطاع الكهرباء المفاجئ في فوضى عند التقاطع المزدحم.
+30|consistent|adj.|ثابت / متسق|Her grades have been consistent throughout the whole semester.|كانت درجاتها ثابتة طوال الفصل الدراسي بأكمله.
+30|cyclone|n.|إعصار مداري|Coastal towns prepared shelters before the cyclone arrived.|جهّزت البلدات الساحلية ملاجئ قبل وصول الإعصار المداري.
+30|doomed|adj.|محكوم عليه بالفشل أو الهلاك|Without a compass, the sailors feared they were doomed.|بدون بوصلة، خشي البحارة أنهم محكوم عليهم بالهلاك.
+30|heir|n.|وريث|The young prince was the sole heir to the kingdom.|كان الأمير الشاب الوريث الوحيد للمملكة.
+30|martial|adj.|عسكري / قتالي|He has practiced martial arts since he was eight years old.|يمارس الفنون القتالية منذ أن كان في الثامنة من عمره.
+30|organic|adj.|عضوي (طبيعي)|We buy organic vegetables from the local farmers' market.|نشتري الخضروات العضوية من سوق المزارعين المحلي.
+30|poultry|n.|دواجن|The farm raises poultry such as chickens and turkeys.|تربي المزرعة الدواجن مثل الدجاج والديك الرومي.
+30|scramble|v.|يتسلق بصعوبة / يتدافع|We had to scramble up the steep, rocky slope.|اضطررنا للتسلق بصعوبة على المنحدر الصخري الشديد.
+30|sergeant|n.|رقيب (رتبة عسكرية أو شرطية)|The sergeant led the morning drill for the new recruits.|قاد الرقيب التدريب الصباحي للمجندين الجدد.
+30|sheer|adj.|محض / شديد الانحدار|It was sheer luck that we caught the last train home.|كان محض حظ أننا لحقنا بآخر قطار إلى المنزل.
+30|stance|n.|موقف / وقفة|The mayor took a firm stance on protecting clean water.|اتخذ العمدة موقفاً حازماً بشأن حماية المياه النظيفة.
+30|telegraph|n.|تلغراف (برقية)|Before telephones, people sent urgent messages by telegraph.|قبل الهواتف، كان الناس يرسلون الرسائل العاجلة عبر التلغراف.
+30|textile|n.|نسيج / قماش|The town's textile factory produces cotton and wool fabrics.|ينتج مصنع النسيج في البلدة أقمشة القطن والصوف.
+30|tornado|n.|إعصار قمعي|Everyone hurried to the basement when the tornado siren sounded.|هرع الجميع إلى القبو عندما دوّت صفارة إنذار الإعصار القمعي.
+30|typhoon|n.|إعصار (في المحيط الهادئ)|Flights were canceled because a strong typhoon was approaching.|أُلغيت الرحلات الجوية بسبب اقتراب إعصار قوي.
+30|wail|v.|ينتحب / يعول|The wind began to wail loudly through the empty streets.|بدأت الرياح تعول بصوت عالٍ عبر الشوارع الفارغة.
+30|wardrobe|n.|خزانة ملابس / مجموعة ملابس|She organized her winter coats neatly inside the wardrobe.|رتّبت معاطفها الشتوية بأناقة داخل خزانة الملابس.
+`.trim();
+
+    // Parse dataset into structured array
+    const VOCAB = RAW_DATA.split('\n').map((line, idx) => {
+      const [unit, word, pos, ar, enEx, arEx] = line.split('|');
+      return { id: idx + 1, unit: Number(unit), word, pos, ar, enEx, arEx };
+    });
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE (BOOK 5 KEY)
+    // =========================================================================
+    const STORAGE_KEY = 'ew_book5_state_v1';
+    let state = {
+      mastered: [],       // array of word IDs
+      starred: [],        // array of word IDs
+      bestMatchTimes: {}, // map of scope -> best time in seconds
+      theme: 'light',
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) {
+        state = {
+          ...state,
+          ...saved,
+          bestMatchTimes: saved.bestMatchTimes || {},
+        };
+      }
+    } catch (e) { console.warn('Could not load saved state:', e); }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateProgressUI();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // Active session variables
+    let currentScope = 'unit-1';
+    let currentMode = 'flashcards';
+    let dictFilter = 'all';
+
+    // Flashcard state
+    let fcList = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcShuffled = false;
+    let fcDir = 'en-ar';
+
+    // Quiz state
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizMissed = [];
+    let quizAnswered = false;
+
+    // Match game state
+    let matchCards = [];
+    let matchSelected = null;
+    let matchMatchedCount = 0;
+    let matchTotalPairs = 6;
+    let matchMoves = 0;
+    let matchStartTime = null;
+    let matchTimerInterval = null;
+
+    // =========================================================================
+    // 3. SPEECH SYNTHESIS (AUDIO PRONUNCIATION)
+    // =========================================================================
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // 4. SCOPE & HELPER FUNCTIONS
+    // =========================================================================
+    function getWordsForScope(scope) {
+      if (scope === 'all') return [...VOCAB];
+      if (scope === 'starred') return VOCAB.filter(w => state.starred.includes(w.id));
+      if (scope.startsWith('group-')) {
+        const [, start, end] = scope.split('-').map(Number);
+        return VOCAB.filter(w => w.unit >= start && w.unit <= end);
+      }
+      if (scope.startsWith('unit-')) {
+        const u = Number(scope.split('-')[1]);
+        return VOCAB.filter(w => w.unit === u);
+      }
+      return VOCAB.filter(w => w.unit === 1);
+    }
+
+    function getScopeTitle(scope) {
+      if (scope === 'all') return 'All 600 Words (Book 5)';
+      if (scope === 'starred') return 'Starred / Review List';
+      if (scope.startsWith('group-')) {
+        const [, s, e] = scope.split('-');
+        return `Units ${s}–${e}`;
+      }
+      if (scope.startsWith('unit-')) {
+        const u = Number(scope.split('-')[1]);
+        return `Unit ${u}: ${UNIT_TITLES[u] || ''}`;
+      }
+      return 'Unit 1';
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function highlightWordInSentence(sentence, word) {
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`\\b(${escaped}[a-z]*)\\b`, 'gi');
+      return sentence.replace(regex, '<strong class="text-emerald-600 dark:text-emerald-400 font-bold underline decoration-emerald-300 underline-offset-2">$1</strong>');
+    }
+
+    function blankWordInSentence(sentence, word) {
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`\\b(${escaped}[a-z]*)\\b`, 'gi');
+      return sentence.replace(regex, '<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-mono">______</span>');
+    }
+
+    // =========================================================================
+    // 5. SIDEBAR & PROGRESS UI
+    // =========================================================================
+    function buildSidebar() {
+      const groupContainer = document.getElementById('groupPresetsContainer');
+      groupContainer.innerHTML = '';
+      for (let start = 1; start <= 28; start += 3) {
+        const end = start + 2;
+        const id = `group-${start}-${end}`;
+        const btn = document.createElement('button');
+        btn.id = `scope-${id}`;
+        btn.className = 'scope-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold text-center transition-colors border border-slate-200 dark:border-slate-800';
+        btn.textContent = `Units ${start}–${end}`;
+        btn.onclick = () => selectScope(id);
+        groupContainer.appendChild(btn);
+      }
+
+      const unitContainer = document.getElementById('unitListContainer');
+      unitContainer.innerHTML = '';
+      for (let u = 1; u <= 30; u++) {
+        const btn = document.createElement('button');
+        btn.id = `scope-unit-${u}`;
+        btn.title = UNIT_TITLES[u];
+        btn.className = 'scope-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-colors';
+        btn.innerHTML = `
+          <span class="truncate text-left">Unit ${u} <span class="text-xs opacity-65 font-normal">&bull; ${UNIT_TITLES[u]}</span></span>
+          <span id="unit-prog-${u}" class="text-xs font-mono opacity-75 shrink-0">0/20</span>
+        `;
+        btn.onclick = () => selectScope(`unit-${u}`);
+        unitContainer.appendChild(btn);
+      }
+    }
+
+    function updateProgressUI() {
+      const totalMastered = state.mastered.length;
+      const pct = Math.round((totalMastered / VOCAB.length) * 100);
+      document.getElementById('overallProgressText').textContent = `${totalMastered} / ${VOCAB.length}`;
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+      document.getElementById('mobileProgressBadge').textContent = `${totalMastered}/${VOCAB.length}`;
+      document.getElementById('starredCountBadge').textContent = state.starred.length;
+
+      for (let u = 1; u <= 30; u++) {
+        const unitWords = VOCAB.filter(w => w.unit === u);
+        const mCount = unitWords.filter(w => state.mastered.includes(w.id)).length;
+        const el = document.getElementById(`unit-prog-${u}`);
+        if (el) {
+          el.textContent = `${mCount}/20`;
+          el.className = mCount === 20
+            ? 'text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 shrink-0'
+            : 'text-xs font-mono opacity-75 shrink-0';
+        }
+      }
+
+      const words = getWordsForScope(currentScope);
+      const mInScope = words.filter(w => state.mastered.includes(w.id)).length;
+      document.getElementById('activeScopeTitle').textContent = getScopeTitle(currentScope);
+      document.getElementById('activeScopeSubtitle').textContent = `${words.length} words • ${mInScope} mastered`;
+    }
+
+    function selectScope(scope) {
+      currentScope = scope;
+      closeMobileSidebar();
+
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+        btn.classList.add('hover:bg-slate-100', 'dark:hover:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+      });
+      const activeBtn = document.getElementById(`scope-${scope}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('hover:bg-slate-100', 'dark:hover:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        activeBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+      }
+
+      updateProgressUI();
+      refreshActiveMode();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.classList.remove('bg-white', 'dark:bg-slate-900', 'text-emerald-600', 'dark:text-emerald-400', 'shadow-xs');
+        tab.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+      });
+      const activeTab = document.getElementById(`tab-${mode}`);
+      if (activeTab) {
+        activeTab.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+        activeTab.classList.add('bg-white', 'dark:bg-slate-900', 'text-emerald-600', 'dark:text-emerald-400', 'shadow-xs');
+      }
+
+      refreshActiveMode();
+    }
+
+    function refreshActiveMode() {
+      const words = getWordsForScope(currentScope);
+      const isEmpty = words.length === 0;
+
+      ['flashcards', 'quiz', 'match', 'dictionary'].forEach(m => {
+        document.getElementById(`view-${m}`).classList.add('hidden');
+      });
+      document.getElementById('emptyStateBox').classList.toggle('hidden', !isEmpty);
+
+      if (isEmpty) return;
+
+      document.getElementById(`view-${currentMode}`).classList.remove('hidden');
+      if (currentMode === 'flashcards') initFlashcards();
+      else if (currentMode === 'quiz') startQuiz();
+      else if (currentMode === 'match') startMatchGame();
+      else if (currentMode === 'dictionary') renderDictionary();
+    }
+
+    // =========================================================================
+    // 6. MODE 1: FLASHCARDS
+    // =========================================================================
+    function initFlashcards() {
+      const words = getWordsForScope(currentScope);
+      fcList = fcShuffled ? shuffleArray(words) : words;
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (!fcList.length) return;
+      const item = fcList[fcIndex];
+      const inner = document.getElementById('flashcardInner');
+      inner.classList.toggle('rotate-y-180', fcFlipped);
+
+      document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${fcList.length}`;
+      document.getElementById('fcUnitBadge').textContent = `Unit ${item.unit}`;
+
+      const isStarred = state.starred.includes(item.id);
+      const starBtn = document.getElementById('fcStarBtn');
+      starBtn.textContent = isStarred ? '⭐' : '☆';
+      starBtn.classList.toggle('text-amber-500', isStarred);
+
+      const isMastered = state.mastered.includes(item.id);
+      const masterBtn = document.getElementById('fcMasterBtn');
+      masterBtn.textContent = isMastered ? '✓ Mastered' : 'Mark Mastered';
+      masterBtn.className = isMastered
+        ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white border border-emerald-600 transition-colors'
+        : 'px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+
+      const frontWord = document.getElementById('fcFrontWord');
+      const frontPos = document.getElementById('fcFrontPos');
+      const frontSpeak = document.getElementById('fcFrontSpeakBtn');
+      const backPrimary = document.getElementById('fcBackPrimary');
+
+      if (fcDir === 'en-ar') {
+        frontWord.textContent = item.word;
+        frontWord.className = 'text-3xl sm:text-5xl font-extrabold tracking-tight mb-4';
+        frontWord.removeAttribute('dir');
+        frontPos.textContent = item.pos;
+        frontPos.classList.remove('hidden');
+        frontSpeak.classList.remove('hidden');
+
+        backPrimary.textContent = item.ar;
+        backPrimary.className = 'text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-arabic';
+        backPrimary.setAttribute('dir', 'rtl');
+      } else {
+        frontWord.textContent = item.ar;
+        frontWord.className = 'text-3xl sm:text-4xl font-extrabold font-arabic mb-4';
+        frontWord.setAttribute('dir', 'rtl');
+        frontPos.classList.add('hidden');
+        frontSpeak.classList.add('hidden');
+
+        backPrimary.innerHTML = `${item.word} <span class="text-base font-semibold text-emerald-600 dark:text-emerald-400">(${item.pos})</span>`;
+        backPrimary.className = 'text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white';
+        backPrimary.removeAttribute('dir');
+      }
+
+      document.getElementById('fcEnEx').innerHTML = highlightWordInSentence(item.enEx, item.word);
+      document.getElementById('fcArEx').textContent = item.arEx;
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('flashcardInner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function nextCard() {
+      if (!fcList.length) return;
+      fcIndex = (fcIndex + 1) % fcList.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (!fcList.length) return;
+      fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardShuffle() {
+      fcShuffled = !fcShuffled;
+      const btn = document.getElementById('fcShuffleBtn');
+      btn.classList.toggle('bg-emerald-600', fcShuffled);
+      btn.classList.toggle('text-white', fcShuffled);
+      btn.classList.toggle('border-emerald-600', fcShuffled);
+      initFlashcards();
+    }
+
+    function toggleFlashcardDirection() {
+      fcDir = fcDir === 'en-ar' ? 'ar-en' : 'en-ar';
+      document.getElementById('fcDirBtn').innerHTML = fcDir === 'en-ar' ? 'EN &rarr; AR' : 'AR &rarr; EN';
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function speakCurrentWord() {
+      if (fcList[fcIndex]) speakText(fcList[fcIndex].word);
+    }
+
+    function speakCurrentExample() {
+      if (fcList[fcIndex]) speakText(fcList[fcIndex].enEx);
+    }
+
+    function toggleStarCurrent() {
+      const item = fcList[fcIndex];
+      if (!item) return;
+      toggleStarById(item.id);
+      renderFlashcard();
+    }
+
+    function toggleMasterCurrent() {
+      const item = fcList[fcIndex];
+      if (!item) return;
+      toggleMasterById(item.id);
+      renderFlashcard();
+    }
+
+    function toggleStarById(id) {
+      if (state.starred.includes(id)) state.starred = state.starred.filter(x => x !== id);
+      else state.starred.push(id);
+      saveState();
+    }
+
+    function toggleMasterById(id) {
+      if (state.mastered.includes(id)) state.mastered = state.mastered.filter(x => x !== id);
+      else state.mastered.push(id);
+      saveState();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (currentMode !== 'flashcards') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      else if (e.code === 'ArrowRight') { e.preventDefault(); nextCard(); }
+      else if (e.code === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+    });
+
+    // =========================================================================
+    // 7. MODE 2: QUIZ
+    // =========================================================================
+    function startQuiz(customPool = null) {
+      const words = customPool ? shuffleArray(customPool) : shuffleArray(getWordsForScope(currentScope));
+      const lenVal = document.getElementById('quizLength').value;
+      const count = customPool ? words.length : (lenVal === '10' ? Math.min(10, words.length) : words.length);
+      quizQuestions = words.slice(0, count);
+      quizIdx = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizMissed = [];
+
+      document.getElementById('quizScore').textContent = '0';
+      document.getElementById('quizStreak').textContent = '0';
+      document.getElementById('quizQuestionBox').classList.remove('hidden');
+      document.getElementById('quizSummaryBox').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function reviewMissedWords() {
+      if (quizMissed.length > 0) startQuiz([...quizMissed]);
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIdx];
+      const subMode = document.getElementById('quizSubMode').value;
+
+      document.getElementById('quizProgressLabel').textContent = `Question ${quizIdx + 1} of ${quizQuestions.length}`;
+      document.getElementById('quizProgressBar').style.width = `${Math.round((quizIdx / quizQuestions.length) * 100)}%`;
+      document.getElementById('quizWordPos').textContent = q.pos;
+      document.getElementById('quizFeedback').classList.add('hidden');
+
+      const promptEl = document.getElementById('quizPrompt');
+      if (subMode === 'en-ar') {
+        promptEl.textContent = q.word;
+        promptEl.className = 'text-3xl sm:text-4xl font-extrabold text-center py-4';
+        promptEl.removeAttribute('dir');
+      } else if (subMode === 'ar-en') {
+        promptEl.textContent = q.ar;
+        promptEl.className = 'text-2xl sm:text-3xl font-extrabold text-center py-4 font-arabic';
+        promptEl.setAttribute('dir', 'rtl');
+      } else {
+        promptEl.innerHTML = blankWordInSentence(q.enEx, q.word);
+        promptEl.className = 'text-lg sm:text-xl font-semibold text-center py-4 leading-relaxed';
+        promptEl.removeAttribute('dir');
+      }
+
+      const distractors = shuffleArray(VOCAB.filter(w => w.id !== q.id)).slice(0, 3);
+      const options = shuffleArray([q, ...distractors]);
+
+      const optionsEl = document.getElementById('quizOptions');
+      optionsEl.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        const isArOption = subMode === 'en-ar';
+        btn.className = `p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-400 dark:hover:border-emerald-500 font-semibold text-sm sm:text-base transition-all text-center ${isArOption ? 'font-arabic' : ''}`;
+        if (isArOption) btn.setAttribute('dir', 'rtl');
+        btn.textContent = isArOption ? opt.ar : opt.word;
+        btn.onclick = () => handleQuizAnswer(btn, opt.id === q.id, q);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(btn, isCorrect, q) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const allBtns = document.querySelectorAll('#quizOptions button');
+      const subMode = document.getElementById('quizSubMode').value;
+      const correctText = subMode === 'en-ar' ? q.ar : q.word;
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === correctText) {
+          b.classList.remove('border-slate-200', 'dark:border-slate-700');
+          b.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'border-emerald-500', 'text-emerald-700', 'dark:text-emerald-300');
+        }
+      });
+
+      const fbText = document.getElementById('quizFeedbackText');
+      if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+        fbText.textContent = '✓ Correct!';
+        fbText.className = 'text-sm font-bold text-emerald-600 dark:text-emerald-400';
+      } else {
+        quizStreak = 0;
+        quizMissed.push(q);
+        btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+        btn.classList.add('bg-rose-50', 'dark:bg-rose-950/50', 'border-rose-500', 'text-rose-700', 'dark:text-rose-300');
+        fbText.textContent = `✗ Correct answer: ${correctText}`;
+        fbText.className = 'text-sm font-bold text-rose-600 dark:text-rose-400';
+      }
+
+      document.getElementById('quizScore').textContent = quizScore;
+      document.getElementById('quizStreak').textContent = quizStreak;
+      document.getElementById('quizFeedback').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      quizIdx++;
+      if (quizIdx >= quizQuestions.length) {
+        document.getElementById('quizProgressBar').style.width = '100%';
+        showQuizSummary();
+      } else {
+        renderQuizQuestion();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quizQuestionBox').classList.add('hidden');
+      document.getElementById('quizSummaryBox').classList.remove('hidden');
+      const pct = Math.round((quizScore / quizQuestions.length) * 100);
+      document.getElementById('quizFinalScoreText').textContent = `You scored ${quizScore} / ${quizQuestions.length} (${pct}%)`;
+
+      const missedBox = document.getElementById('quizMissedContainer');
+      const missedList = document.getElementById('quizMissedList');
+      if (quizMissed.length > 0) {
+        missedBox.classList.remove('hidden');
+        missedList.innerHTML = quizMissed.map(w => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-sm">
+            <span class="font-bold">${w.word} <span class="text-xs font-normal text-slate-400">(${w.pos})</span></span>
+            <span class="font-arabic font-semibold text-emerald-600 dark:text-emerald-400" dir="rtl">${w.ar}</span>
+          </div>
+        `).join('');
+      } else {
+        missedBox.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 8. MODE 3: MATCH GAME (TIMER + MOVES + PER-SELECTION BEST TIME)
+    // =========================================================================
+    function startMatchGame() {
+      clearInterval(matchTimerInterval);
+      const pool = shuffleArray(getWordsForScope(currentScope));
+      const selectedWords = pool.slice(0, Math.min(6, pool.length));
+      matchTotalPairs = selectedWords.length;
+      matchMatchedCount = 0;
+      matchMoves = 0;
+      matchSelected = null;
+
+      document.getElementById('matchMoves').textContent = '0';
+      document.getElementById('matchWinBanner').classList.add('hidden');
+      const scopeBest = state.bestMatchTimes[currentScope];
+      document.getElementById('matchBestTime').textContent = scopeBest ? `${scopeBest.toFixed(1)}s` : '--';
+
+      matchCards = shuffleArray([
+        ...selectedWords.map(w => ({ id: w.id, type: 'en', text: w.word })),
+        ...selectedWords.map(w => ({ id: w.id, type: 'ar', text: w.ar })),
+      ]);
+
+      const grid = document.getElementById('matchGrid');
+      grid.innerHTML = '';
+      matchCards.forEach((card, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `match-card-${idx}`;
+        btn.className = `min-h-[84px] p-3 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-400 font-semibold text-sm sm:text-base transition-all shadow-xs flex items-center justify-center text-center ${card.type === 'ar' ? 'font-arabic' : ''}`;
+        if (card.type === 'ar') btn.setAttribute('dir', 'rtl');
+        btn.textContent = card.text;
+        btn.onclick = () => handleMatchClick(idx, card, btn);
+        grid.appendChild(btn);
+      });
+
+      matchStartTime = Date.now();
+      matchTimerInterval = setInterval(() => {
+        const elapsed = (Date.now() - matchStartTime) / 1000;
+        document.getElementById('matchTimer').textContent = `${elapsed.toFixed(1)}s`;
+      }, 100);
+    }
+
+    function handleMatchClick(idx, card, btn) {
+      if (btn.disabled) return;
+      if (matchSelected && matchSelected.idx === idx) {
+        btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'dark:bg-emerald-950/60');
+        matchSelected = null;
+        return;
+      }
+
+      if (!matchSelected) {
+        matchSelected = { idx, card, btn };
+        btn.classList.add('border-emerald-600', 'bg-emerald-50', 'dark:bg-emerald-950/60');
+        return;
+      }
+
+      const prev = matchSelected;
+      matchSelected = null;
+      matchMoves++;
+      document.getElementById('matchMoves').textContent = matchMoves;
+
+      if (prev.card.id === card.id && prev.card.type !== card.type) {
+        [prev.btn, btn].forEach(b => {
+          b.disabled = true;
+          b.classList.remove('border-emerald-600', 'bg-emerald-50', 'dark:bg-emerald-950/60');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'opacity-40', 'scale-95');
+        });
+        matchMatchedCount++;
+        if (matchMatchedCount === matchTotalPairs) {
+          clearInterval(matchTimerInterval);
+          const finalTime = (Date.now() - matchStartTime) / 1000;
+          const prevBest = state.bestMatchTimes[currentScope];
+          if (!prevBest || finalTime < prevBest) {
+            state.bestMatchTimes[currentScope] = finalTime;
+            saveState();
+          }
+          document.getElementById('matchBestTime').textContent = `${state.bestMatchTimes[currentScope].toFixed(1)}s`;
+          document.getElementById('matchWinText').textContent = `Completed in ${finalTime.toFixed(1)}s using ${matchMoves} moves!`;
+          document.getElementById('matchWinBanner').classList.remove('hidden');
+        }
+      } else {
+        [prev.btn, btn].forEach(b => {
+          b.classList.remove('border-emerald-600', 'bg-emerald-50', 'dark:bg-emerald-950/60');
+          b.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/50', 'animate-shake');
+          setTimeout(() => {
+            b.classList.remove('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/50', 'animate-shake');
+          }, 400);
+        });
+      }
+    }
+
+    // =========================================================================
+    // 9. MODE 4: DICTIONARY + QUIZLET EXPORT
+    // =========================================================================
+    function getFilteredDictionaryWords() {
+      const query = document.getElementById('dictSearchInput').value.trim().toLowerCase();
+      let words = getWordsForScope(currentScope);
+
+      if (dictFilter === 'mastered') words = words.filter(w => state.mastered.includes(w.id));
+      else if (dictFilter === 'unmastered') words = words.filter(w => !state.mastered.includes(w.id));
+      else if (dictFilter === 'starred') words = words.filter(w => state.starred.includes(w.id));
+
+      if (query) {
+        words = words.filter(w =>
+          w.word.toLowerCase().includes(query) ||
+          w.ar.includes(query) ||
+          w.enEx.toLowerCase().includes(query)
+        );
+      }
+      return words;
+    }
+
+    function setDictFilter(f) {
+      dictFilter = f;
+      document.querySelectorAll('.dict-filter-btn').forEach(b => {
+        b.classList.remove('bg-emerald-600', 'text-white');
+        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      });
+      const active = document.getElementById(`df-${f}`);
+      if (active) {
+        active.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+        active.classList.add('bg-emerald-600', 'text-white');
+      }
+      renderDictionary();
+    }
+
+    function renderDictionary() {
+      const words = getFilteredDictionaryWords();
+      const container = document.getElementById('dictList');
+      if (!words.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No matching words found.</div>`;
+        return;
+      }
+
+      container.innerHTML = words.map(w => {
+        const isM = state.mastered.includes(w.id);
+        const isS = state.starred.includes(w.id);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 shadow-xs hover:border-emerald-300 dark:hover:border-emerald-800 transition-colors">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="speakText('${w.word.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 transition-colors" title="Pronounce">🔊</button>
+                <span class="font-extrabold text-base">${w.word}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">${w.pos}</span>
+                <span class="text-[10px] font-semibold text-slate-400">U${w.unit}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="toggleStarById(${w.id}); renderDictionary();" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-base ${isS ? 'text-amber-500' : 'text-slate-400'}" title="Star">${isS ? '⭐' : '☆'}</button>
+                <button onclick="toggleMasterById(${w.id}); renderDictionary();" class="px-2 py-1 rounded-lg text-[11px] font-bold transition-colors ${isM ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${isM ? '✓' : 'Master'}</button>
+              </div>
+            </div>
+            <div class="text-base font-bold text-emerald-700 dark:text-emerald-300 font-arabic" dir="rtl">${w.ar}</div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1">
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${highlightWordInSentence(w.enEx, w.word)}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 font-arabic leading-relaxed" dir="rtl">${w.arEx}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyForQuizlet() {
+      const words = getFilteredDictionaryWords();
+      if (!words.length) {
+        showToast('No words to copy.');
+        return;
+      }
+      const lines = words.map(w => `${w.word} (${w.pos})\t${w.ar}\t${w.enEx}\t${w.arEx}`).join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = lines;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${words.length} words for Quizlet (TAB-separated)!`);
+      } catch (e) {
+        showToast('Copy failed. Please try again.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 10. THEME & MOBILE SIDEBAR CONTROLS
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    });
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+    // =========================================================================
+    // 11. INITIALIZE APP
+    // =========================================================================
+    applyTheme();
+    buildSidebar();
+    setDictFilter('all');
+    selectScope('unit-1');
+    switchMode('flashcards');
+  </script>
+</body>
+</html>
